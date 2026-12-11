@@ -1,0 +1,10 @@
+# Feste Kosten angelegt oder Finanzposten geloescht.
+TITEL: Buchhaltung
+KANAL: muthur
+AUSLOESER: fixkosten, posten_geloescht
+CHANCE: 40
+
+MELDUNG: Finanzdaten aktualisiert. Die Prognose für das Monatsende wurde neu
+         berechnet. Ich zeige sie Ihnen nur auf Nachfrage. Mit fin.
+MELDUNG: Feste Posten sind wie Schwerkraft. Man bemerkt sie erst, wenn man
+         fällt.

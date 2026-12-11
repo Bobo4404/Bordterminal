@@ -1,0 +1,11 @@
+# Die Finanzuebersicht wurde geoeffnet.
+TITEL: Ripley und die Finanzen
+AN: ripley
+AUSLOESER: befehl fin
+CHANCE: 25
+EINMAL: tag
+
+MELDUNG: Schon wieder die Zahlen? Die werden nicht besser, wenn man sie
+         anstarrt. Glaub mir, ich hab es versucht.
+MELDUNG: Wenn wir zurück sind, gibt es Bonus. Sagt der Vertrag. In ganz
+         kleiner Schrift.

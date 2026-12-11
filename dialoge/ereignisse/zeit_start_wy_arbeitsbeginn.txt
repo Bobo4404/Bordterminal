@@ -1,0 +1,12 @@
+# Der Konzern registriert den Arbeitsbeginn. Werktags, erster Start.
+TITEL: Arbeitsbeginn registriert
+KANAL: wy
+AUSLOESER: start
+BEDINGUNG: erster_start_heute
+BEDINGUNG: werktag
+CHANCE: 35
+
+MELDUNG: Arbeitsbeginn um {zeit} registriert. Weyland-Yutani dankt für Ihre
+         Pünktlichkeit, sofern zutreffend.
+MELDUNG: Ihre Schicht wurde eröffnet. Ein Produktivitätsziel für heute wurde
+         festgelegt. Es wird Ihnen nicht mitgeteilt, um Druck zu vermeiden.

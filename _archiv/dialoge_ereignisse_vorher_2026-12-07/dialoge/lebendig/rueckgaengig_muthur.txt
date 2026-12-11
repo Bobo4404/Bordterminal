@@ -1,0 +1,11 @@
+# Wer etwas zuruecknimmt, wird dabei beobachtet.
+TITEL: Bordanlage zum Rueckgaengigmachen
+KANAL: muthur
+AUSLOESER: rueckgaengig
+CHANCE: 40
+
+MELDUNG: Rückgängig gemacht. Ich habe nichts gesehen.
+MELDUNG: Der vorherige Zustand ist wiederhergestellt. Der Vorgang selbst
+         bleibt im Protokoll.
+MELDUNG: Korrigiert. Irren ist menschlich, {anrede}. Ich führe darüber nur
+         Statistik.

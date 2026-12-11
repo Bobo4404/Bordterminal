@@ -1,0 +1,11 @@
+# Fuenf erledigte Eintraege in einer Sitzung.
+TITEL: Zentrale registriert Leistung
+KANAL: wy
+AUSLOESER: eintrag_erledigt, alles_erledigt
+BEDINGUNG: serie >= 5
+EINMAL: sitzung
+
+MELDUNG: Fünf abgeschlossene Vorgänge registriert. Ihr Leistungsindex wurde
+         angepasst. Ihr Gehalt nicht.
+MELDUNG: Herausragende Produktivität. Das Ziel für morgen wurde entsprechend
+         erhöht.

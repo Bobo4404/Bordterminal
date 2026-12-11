@@ -1,0 +1,12 @@
+# Das Logbuch ist sehr voll.
+TITEL: Volles Logbuch
+KANAL: muthur
+AUSLOESER: befehl s, eintrag_neu, zufall
+BEDINGUNG: offen >= 10
+EINMAL: tag
+CHANCE: 60
+
+MELDUNG: Im Logbuch stehen {offen_text}. Ich schlage vor, nicht alle heute zu
+         erledigen. Das ist rechnerisch ohnehin ausgeschlossen.
+MELDUNG: {offen_text}. Statistisch ist einer davon unwichtig. Ich sage nicht,
+         welcher. Ich weiß es auch nicht.

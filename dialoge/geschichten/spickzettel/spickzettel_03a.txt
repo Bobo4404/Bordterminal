@@ -1,0 +1,11 @@
+# Gutes Ende: Newt bringt den Zettel. Ausgeloest von 02 (ja).
+TITEL: Newt bringt den Spickzettel
+AN: newt
+
+MELDUNG: Fertig! Ich hab dir den Zettel an den Bildschirm geklebt. Bei h ist
+         ein dicker Stern. Das ist der wichtigste Befehl, hat die Bordanlage
+         gesagt.
+
+LOESCHE: spickzettel_laeuft
+SETZE: spickzettel_fertig
+ZAEHLE: vertrauen_newt +1

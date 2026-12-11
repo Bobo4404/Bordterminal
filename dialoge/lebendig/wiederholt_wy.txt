@@ -1,0 +1,8 @@
+TITEL: Zentrale bei wiederholter Anfrage
+AN: wy
+AUSLOESER: wiederholt
+
+MELDUNG: Mehrfachanfragen verkürzen die Bearbeitungszeit nicht. Ihre
+         Anfrage wurde an das Ende der Warteschlange gestellt.
+MELDUNG: Diese Anfrage liegt bereits vor. Wiederholungen werden als
+         Ungeduld gewertet und der Personalakte beigefügt.

@@ -1,0 +1,13 @@
+# Zweiter Teil. Wird von signal_01 ausgeloest.
+TITEL: Das Signal ist ausgewertet
+AN: muthur
+
+FRAGE: Die Aufzeichnung ist ausgewertet. Es ist Ihre Stimme, {anrede}. Der
+       Zeitstempel liegt drei Tage in der Zukunft. Soll ich die Datei
+       löschen?
+JA: Gelöscht. Eine Kopie ging zuvor automatisch an die Zentrale.
+NEIN: Die Datei bleibt erhalten. Ash hat bereits Einsicht beantragt.
+
+LOESCHE: signal_aufgezeichnet
+SETZE: signal_ausgewertet
+SETZE_NEIN: signal_behalten

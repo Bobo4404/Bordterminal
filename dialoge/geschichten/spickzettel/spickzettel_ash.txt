@@ -1,0 +1,18 @@
+# Nachklang: Ash weiss, dass Newt sich die Nummer gemerkt hat.
+TITEL: Ash und Newts Gedaechtnis
+AN: ash
+AUSLOESER: zufall, tageszeit_wechsel
+BEDINGUNG: merker newt_kennt_937
+BEDINGUNG: nicht merker ash_kennt_newts_wissen
+CHANCE: 50
+
+FRAGE: Newt summt seit gestern eine Zahl vor sich hin. Neun, drei, sieben.
+       Hat sie die von Ihnen?
+JA: Ich verstehe. Dann werde ich mit ihr reden. Freundlich. Ich bin immer
+    freundlich.
+NEIN: Seltsam. Dann muss sie sie woanders aufgeschnappt haben. Ich werde es
+      herausfinden.
+
+SETZE: ash_kennt_newts_wissen
+ZAEHLE_JA: vertrauen_newt -1
+ZAEHLE_NEIN: ash_zufrieden -1

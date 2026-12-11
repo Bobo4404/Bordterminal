@@ -1,0 +1,9 @@
+# Logbuch exportiert oder ausgebucht.
+TITEL: Ash und die Archive
+AN: ash
+AUSLOESER: export, ausgebucht
+CHANCE: 45
+
+MELDUNG: Eine Kopie für die Akten. Sehr ordentlich. Ich habe sie ebenfalls
+         gelesen. Nur zur Sicherheit.
+MELDUNG: Archivieren ist eine Form von Erinnern. Ich erinnere mich an alles.

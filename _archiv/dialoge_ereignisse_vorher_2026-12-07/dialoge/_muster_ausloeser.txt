@@ -1,0 +1,47 @@
+# ===========================================================================
+#  MUSTER: AUSLOESER
+#  Kommt nicht zufaellig, sondern genau dann, wenn etwas passiert.
+#  Zum Benutzen: kopieren und umbenennen, z.B. nach notiz_weg.txt
+# ===========================================================================
+
+TITEL: <Wofuer ist diese Datei>
+
+# Wer spricht. Entweder die Zentrale / Bordanlage ...
+KANAL: muthur
+# ... oder jemand aus der Besatzung (dann KANAL loeschen):
+# AN: ripley
+
+# Worauf die Datei wartet. Mehrere mit Komma getrennt. Liste unten.
+AUSLOESER: notiz_geloescht
+
+# Optional: nur wenn das zusaetzlich gilt.
+BEDINGUNG: immer
+
+# Wie oft in Prozent. 100 = jedes Mal. Weglassen heisst 100.
+CHANCE: 50
+
+# MELDUNG fuer einen Kommentar, oder FRAGE + JA + NEIN fuer eine Rueckfrage.
+MELDUNG: <Dein erster Text.>
+MELDUNG: <Dein zweiter Text. Diese Zeile darfst du auch loeschen.>
+
+# Optional: mitzaehlen, damit eine andere Datei spaeter uebernimmt.
+# Die andere Datei prueft dann:  BEDINGUNG: zaehler <name> >= 3
+# ZAEHLE: <name> +1
+
+
+# ---------------------------------------------------------------------------
+#  AUSLOESER kann sein:
+#    start              nach dem Hochfahren (mit BEDINGUNG morgen, nacht ...)
+#    notiz_neu          eine Notiz wurde angelegt
+#    notiz_geloescht    eine Notiz wurde geloescht
+#    eintrag_neu        ein Eintrag wurde angelegt
+#    eintrag_erledigt   ein Eintrag ging nach ERLEDIGT
+#    eintrag_geloescht  ein Eintrag wurde geloescht
+#    alles_erledigt     der letzte offene Eintrag wurde erledigt
+#    rueckgaengig       u hat eine Aktion zurueckgenommen
+#    wiederholt         dieselbe Ansprache (@r hallo) zweimal hintereinander.
+#                       Braucht AN: mit der Person, die angesprochen wurde.
+#
+#  Passen mehrere Dateien auf dasselbe Ereignis, entscheidet das GEWICHT.
+#  Beispiele liegen in dialoge/lebendig/.
+# ===========================================================================

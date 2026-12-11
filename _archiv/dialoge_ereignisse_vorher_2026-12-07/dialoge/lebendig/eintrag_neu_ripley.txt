@@ -1,0 +1,10 @@
+# Neue Arbeit, obwohl schon etwas ueberfaellig ist.
+TITEL: Ripley zu neuen Eintraegen bei Rueckstand
+AN: ripley
+AUSLOESER: eintrag_neu
+BEDINGUNG: ueberfaellig
+CHANCE: 40
+
+MELDUNG: Noch einer? Du hast schon {ueberfaellig_text}. Fang hinten an.
+MELDUNG: Schreib ruhig auf. Aber die Liste wird vom Aufschreiben nicht
+         kürzer.

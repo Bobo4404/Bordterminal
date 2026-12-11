@@ -1,0 +1,9 @@
+# Eine Einnahme wurde gebucht.
+TITEL: Ash und das Geld
+AN: ash
+AUSLOESER: einnahme
+CHANCE: 40
+
+MELDUNG: Eine Einnahme. Gratuliere. Geld ist für Menschen offenbar sehr
+         beruhigend.
+MELDUNG: Ich habe kein Konto. Ich brauche keins. Aber ich verstehe den Reiz.

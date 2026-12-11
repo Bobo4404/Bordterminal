@@ -1,0 +1,14 @@
+# Nachspiel bei Ash.   @a signal
+TITEL: Ash und die Aufzeichnung
+AN: ash
+STICHWORT: signal, aufzeichnung, stimme, frequenz
+BEDINGUNG: merker signal_ausgewertet
+BEDINGUNG: nicht merker signal_ash_gefragt
+
+FRAGE: Die Aufzeichnung, ja. Ich habe sie mehrfach gehört. Möchten Sie
+       wissen, was Sie in drei Tagen sagen werden?
+JA: Sie sagen: Ich hätte nicht fragen sollen. Danach bricht es ab.
+NEIN: Eine kluge Entscheidung. Vermutlich die, die Sie auch in drei Tagen
+      gern getroffen hätten.
+
+SETZE: signal_ash_gefragt

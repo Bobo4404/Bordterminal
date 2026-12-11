@@ -1,0 +1,6 @@
+TITEL: Newt bei wiederholter Frage
+AN: newt
+AUSLOESER: wiederholt
+
+MELDUNG: Das hast du schon gesagt. Ist alles okay bei dir?
+MELDUNG: Du fragst das jetzt zum zweiten Mal. Hörst du mir überhaupt zu?

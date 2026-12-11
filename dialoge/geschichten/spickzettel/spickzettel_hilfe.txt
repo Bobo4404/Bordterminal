@@ -1,0 +1,13 @@
+# Nachklang: Der Zettel klebt, trotzdem wird h getippt.
+TITEL: Der Zettel klebt doch
+KANAL: muthur
+AUSLOESER: befehl h
+BEDINGUNG: merker liste_bereinigt
+BEDINGUNG: merker spickzettel_fertig
+EINMAL: tag
+CHANCE: 50
+
+MELDUNG: Sie rufen die Hilfe auf, obwohl Newts Zettel an Ihrem Bildschirm
+         klebt. Sie hat es bemerkt. Sie sagt nichts. Sehr laut.
+MELDUNG: Die Hilfe, bitte sehr. Alternativ: der Zettel links unten am
+         Bildschirm. Mit Stern.

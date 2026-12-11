@@ -1,0 +1,15 @@
+# Am Wochenende hat Newt andere Plaene.
+TITEL: Newt am Wochenende
+AN: newt
+AUSLOESER: zufall, start
+BEDINGUNG: wochenende
+EINMAL: tag
+CHANCE: 60
+
+FRAGE: Heute ist doch Wochenende! Spielst du nachher mit mir Lüftungsschacht-
+       Verstecken?
+JA: Super! Du zählst. Bis hundert. Und nicht bei Schacht C suchen, da ist es
+    gruselig.
+NEIN: Immer arbeiten. Dann frag ich eben Ash. Nein, doch nicht.
+
+ZAEHLE_JA: vertrauen_newt +1

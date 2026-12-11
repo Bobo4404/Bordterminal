@@ -1,0 +1,10 @@
+# Nach einem Lagebericht.
+TITEL: Lagebericht empfangen
+KANAL: wy
+AUSLOESER: befehl sitrep
+CHANCE: 35
+
+MELDUNG: Lagebericht empfangen. Er wird gelesen, sobald jemand Zeit hat.
+         Niemand hat Zeit.
+MELDUNG: Ihr Bericht wurde archiviert und automatisch zusammengefasst. Die
+         Zusammenfassung lautet: in Ordnung.

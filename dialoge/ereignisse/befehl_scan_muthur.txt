@@ -1,0 +1,9 @@
+# Nach einer Diagnose.
+TITEL: Nach dem Scan
+KANAL: muthur
+AUSLOESER: befehl scan
+CHANCE: 30
+
+MELDUNG: Diagnose abgeschlossen. Ein Sensor in Frachtraum 2 hat zweimal
+         geantwortet. Ich habe die zweite Antwort ignoriert.
+MELDUNG: Der Scan war ruhig. Zu ruhig, würde Ripley sagen. Ich sage nur: ruhig.

@@ -1,0 +1,17 @@
+# Nach ein paar geloeschten Notizen meldet sich Newt, einmalig.
+#   ja -> sie sammelt die Zettel und meldet sich spaeter mit einem Fund.
+TITEL: Newt sammelt weggeworfene Zettel
+AN: newt
+AUSLOESER: notiz_geloescht
+BEDINGUNG: zaehler notizen_geloescht >= 3
+BEDINGUNG: nicht merker newt_zettel_gefragt
+
+FRAGE: Du wirfst ganz schön viel weg. Die Zettel landen alle im Schacht
+       hinter der Kombüse. Soll ich sie für dich aufheben?
+JA: Okay. Ich hab eine Dose dafür. Da kommt keiner dran.
+NEIN: Na gut. Dann lass ich sie liegen. Aber irgendwer liest die bestimmt.
+
+SETZE: newt_zettel_gefragt
+SETZE_JA: newt_sammelt_zettel
+ZAEHLE_JA: vertrauen_newt +1
+SPAETER_JA: newt_zettel_fund nach 6

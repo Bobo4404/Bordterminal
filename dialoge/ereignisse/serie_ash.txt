@@ -1,0 +1,11 @@
+# Drei erledigte Eintraege in einer Sitzung. Ash ist beeindruckt.
+TITEL: Ash bemerkt die Effizienz
+AN: ash
+AUSLOESER: eintrag_erledigt, alles_erledigt
+BEDINGUNG: serie >= 3
+EINMAL: sitzung
+
+MELDUNG: Drei erledigte Vorgänge in einer Sitzung. Bemerkenswert. Ich habe es
+         notiert. Für Ihre Akte. Positiv, versteht sich.
+MELDUNG: Sie arbeiten heute bemerkenswert effizient. Fast wie eine Maschine.
+         Das ist als Kompliment gemeint.

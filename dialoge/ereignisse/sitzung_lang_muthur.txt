@@ -1,0 +1,13 @@
+# Das Terminal laeuft seit 45 Minuten.
+TITEL: Lange Sitzung
+KANAL: muthur
+AUSLOESER: sitzung_lang
+BEDINGUNG: minuten < 90
+
+MELDUNG: Sie arbeiten seit einer Dreiviertelstunde ohne Pause, {anrede}. Ich
+         habe nachgerechnet. Stehen Sie einmal auf.
+MELDUNG: 45 Minuten ununterbrochene Bildschirmzeit. Empfehlung: Blick auf
+         einen Punkt in mindestens sechs Metern Entfernung. Das Weltall eignet
+         sich.
+MELDUNG: Ihre Haltung hat sich seit Sitzungsbeginn um elf Grad verschlechtert.
+         Das ist nur eine Schätzung. Eine gute.

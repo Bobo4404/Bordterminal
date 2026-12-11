@@ -1,0 +1,15 @@
+# Ripley erfaehrt davon. Ausgeloest von 04 (ja).
+TITEL: Ripley stellt Fragen
+AN: ripley
+
+FRAGE: Newt sitzt in der Messe und heult. Ash hat ihr den Zettel
+       weggenommen, den sie für dich geschrieben hat. Weißt du, was
+       sonderorder 937 ist?
+JA: Dann erklär es mir. Heute noch. Und bis dahin bleibt Ash aus dem
+    Kontrollraum raus.
+NEIN: Ich auch nicht. Aber ich werde es rausfinden. Und Newt kriegt einen
+      neuen Zettel. Von mir.
+
+SETZE: ripley_misstraut_ash
+ZAEHLE: vertrauen_ripley +1
+ZAEHLE_NEIN: vertrauen_newt +1

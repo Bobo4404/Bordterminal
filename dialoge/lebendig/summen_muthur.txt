@@ -1,0 +1,11 @@
+# Die Bordanlage streitet das Summen ab. Kommt von selbst, selten.
+TITEL: Bordanlage zum Summen
+KANAL: muthur
+BEDINGUNG: merker summen_gehoert
+BEDINGUNG: nicht merker sender_abgeklemmt
+GEWICHT: 2
+
+MELDUNG: Für das von Besatzungsmitglied Newt gemeldete Geräusch liegt keine
+         Quelle vor. Weitere Nachforschungen sind nicht erforderlich.
+MELDUNG: Hinweis: In Schacht C befindet sich nichts, das summt. Diese
+         Auskunft ist vollständig.

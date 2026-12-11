@@ -1,0 +1,12 @@
+# Etwas kam auf die Einkaufsliste.
+TITEL: Newt will auch was
+AN: newt
+AUSLOESER: einkauf_neu
+CHANCE: 35
+EINMAL: tag
+
+FRAGE: Du schreibst einen Einkaufszettel? Schreibst du Schokolade mit drauf?
+JA: Jaaa! Die mit den Nüssen. Ich verrate Ripley nichts.
+NEIN: Menno. Dann wünsch ich mir das zum Geburtstag.
+
+ZAEHLE_JA: vertrauen_newt +1

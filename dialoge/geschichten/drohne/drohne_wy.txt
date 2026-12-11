@@ -1,0 +1,18 @@
+# Die Drohne wurde nicht zurueckgerufen. Der Konzern fragt nach.
+TITEL: Die Zentrale vermisst D-4
+KANAL: wy
+AUSLOESER: zufall, start
+BEDINGUNG: merker drohne_ignoriert
+BEDINGUNG: nicht merker drohne_fertig
+EINMAL: tag
+GEWICHT: 5
+
+FRAGE: Wartungsdrohne D-4 gilt als verloren. Die Kosten werden Ihrer
+       Kostenstelle belastet. Möchten Sie die Drohne offiziell abschreiben?
+JA: Abschreibung verbucht. 4.300 Credits. Vielen Dank für Ihr Verständnis.
+NEIN: Dann wird ein Suchauftrag eröffnet. Die Bordanlage ruft D-4 zurück.
+
+SETZE_JA: drohne_fertig
+LOESCHE_NEIN: drohne_ignoriert
+SETZE_NEIN: drohne_gerufen
+SPAETER_NEIN: drohne_02 nach 4

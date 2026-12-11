@@ -1,0 +1,24 @@
+# ===========================================================================
+# SZENE 1: Ripley soll in Frachtraum 2 nachsehen
+# Aufruf:  @r frachtraum   (oder: fracht, ladung, siphon)
+# Bei ja meldet sich Ripley vier Eingaben spaeter aus dem Frachtraum.
+# Bei nein mahnt die Zentrale, bis jemand nachsieht.
+# ===========================================================================
+
+TITEL: Ripley soll in Frachtraum 2 nachsehen
+AN: ripley
+STICHWORT: frachtraum, fracht, ladung, siphon, behaelter
+BEDINGUNG: nicht merker frachtraum_geprueft
+BEDINGUNG: nicht merker ripley_unterwegs
+
+FRAGE: Frachtraum 2? Die Sensoren zeigen dort seit gestern Feuchtigkeit an Behaelter 09. Soll ich runtergehen?
+FRAGE: Du meinst den Siphon-Behaelter. Die Temperatur da unten schwankt. Soll ich mir das ansehen?
+
+JA: Gut. Ich nehme die Handlampe mit und melde mich, sobald ich unten bin.
+NEIN: Wie du meinst. Die Zentrale wird das nicht gern sehen.
+
+SETZE_JA: ripley_unterwegs
+SETZE_NEIN: inspektion_verweigert
+LOESCHE_JA: inspektion_verweigert
+ZAEHLE_JA: vertrauen_ripley +1
+SPAETER_JA: frachtraum_02 nach 4

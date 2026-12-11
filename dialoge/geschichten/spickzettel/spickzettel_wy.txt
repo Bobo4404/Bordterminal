@@ -1,0 +1,18 @@
+# Nachklang: Die Zentrale hat die vollstaendige Liste bemerkt.
+TITEL: Die Zentrale vermisst ein Verzeichnis
+KANAL: wy
+AUSLOESER: zufall, start
+BEDINGUNG: merker liste_vollstaendig
+BEDINGUNG: nicht merker spickzettel_gemahnt
+GEWICHT: 6
+CHANCE: 70
+
+FRAGE: Ein Verzeichnis mit vertraulichen Befehlen wurde an ein
+       Besatzungsmitglied ohne Freigabe ausgehändigt. Bestätigen Sie, dass
+       das Dokument vernichtet wurde?
+JA: Danke. Vertrauen ist gut. Ein Protokoll ist besser. Beides liegt vor.
+NEIN: Ihre Ehrlichkeit wurde vermerkt. Der Vorfall ebenso. Ein
+      Wissenschaftsoffizier wurde informiert.
+
+SETZE: spickzettel_gemahnt
+ZAEHLE_NEIN: ash_zufrieden +1

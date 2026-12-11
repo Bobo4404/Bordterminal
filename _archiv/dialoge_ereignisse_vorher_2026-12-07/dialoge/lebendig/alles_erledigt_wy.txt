@@ -1,0 +1,10 @@
+# Leeres Logbuch: Die Zentrale hat sofort eine Idee.
+TITEL: Die Zentrale bei leerem Logbuch
+KANAL: wy
+AUSLOESER: alles_erledigt
+
+FRAGE: Ihr Logbuch ist leer. Die Zentrale wertet das als freie Kapazität.
+       Wünschen Sie die Zuteilung weiterer Aufgaben?
+JA: Ihr Wunsch war nicht vorgesehen und wird geprüft. Rechnen Sie mit einer
+    Antwort in sechs bis acht Wochen.
+NEIN: Ablehnung erfasst. Freie Kapazität wird als Minderleistung geführt.

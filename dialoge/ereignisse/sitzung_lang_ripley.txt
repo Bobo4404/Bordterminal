@@ -1,0 +1,13 @@
+# Sehr lange Sitzung. Ripley schaut vorbei.
+TITEL: Ripley bringt Kaffee
+AN: ripley
+AUSLOESER: sitzung_lang
+BEDINGUNG: minuten >= 90
+EINMAL: sitzung
+
+FRAGE: Du sitzt da jetzt seit über anderthalb Stunden. Ich hab Kaffee. Machst
+       du fünf Minuten Pause?
+JA: Gut. Fünf Minuten. Ich stell die Uhr. Das Terminal läuft dir nicht weg.
+NEIN: Dann stell ich ihn dir hin. Und er wird kalt. Wie immer.
+
+ZAEHLE_JA: vertrauen_ripley +1

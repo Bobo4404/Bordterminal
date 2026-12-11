@@ -1,0 +1,9 @@
+# Ein anderes Logbuch wurde geoeffnet.
+TITEL: Ripley beim Logbuchwechsel
+AN: ripley
+AUSLOESER: logbuch_gewechselt
+CHANCE: 40
+
+MELDUNG: Anderes Logbuch, anderer Kram. Hauptsache, du verlierst nicht den
+         Überblick.
+MELDUNG: Ah, das {logbuch}-Buch. Da steht auch noch was von mir drin, glaube ich.

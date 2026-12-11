@@ -1,0 +1,18 @@
+# Ash hat von dem Zettel erfahren und fragt von selbst nach.
+TITEL: Ash und der fremde Zettel
+AN: ash
+AUSLOESER: zufall, notiz_neu
+CHANCE: 50
+BEDINGUNG: merker fremder_zettel
+BEDINGUNG: nicht merker ash_zettel_gefragt
+
+FRAGE: Ein Zettel in fremder Handschrift? Wie interessant. Dürfte ich ihn
+       für eine Schriftanalyse an mich nehmen?
+JA: Sehr freundlich. Sie erhalten ihn selbstverständlich zurück. Sobald die
+    Analyse abgeschlossen ist.
+NEIN: Wie Sie meinen. Ich weiß ja nun, dass es ihn gibt.
+
+SETZE: ash_zettel_gefragt
+ZAEHLE_JA: ash_zufrieden +1
+ZAEHLE_JA: vertrauen_newt -1
+ZAEHLE_NEIN: ash_zufrieden -1

@@ -1,0 +1,19 @@
+ORDNER wissen/ - Bibliothek für den KI-Kern
+============================================
+
+Alles, was hier als .txt oder .md liegt, kann der KI-Kern (muthur_ki.py)
+beim Antworten nachschlagen. Gut geeignet:
+
+  - Hintergrund zum Schiff: Decks, Systeme, Ladung, Route
+  - Geschichte der Besatzung, alte Logbucheinträge, Funksprüche
+  - Konzernrichtlinien von Weyland-Yutani, Dienstvorschriften
+  - eigene Daten, die die Figuren kennen sollen
+
+Tipps:
+  - Kurze Absätze schreiben, getrennt durch eine Leerzeile.
+    Jeder Absatz sollte für sich verständlich sein.
+  - Begriffe so verwenden, wie du später danach fragst
+    ("Reaktor", "Kryokammer", "Sonde").
+  - Dateien mit _ am Anfang (wie diese hier) werden nicht eingelesen.
+
+Neue Dateien werden beim nächsten Start des Terminals berücksichtigt.

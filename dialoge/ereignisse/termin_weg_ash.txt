@@ -1,0 +1,9 @@
+# Ein Termin wurde geloescht.
+TITEL: Ash und der abgesagte Termin
+AN: ash
+AUSLOESER: termin_geloescht
+CHANCE: 40
+
+MELDUNG: Ein Termin weniger. Ich hoffe, niemand hat darauf gewartet.
+MELDUNG: Abgesagt. Ich habe mir den ursprünglichen Termin trotzdem notiert.
+         Aus Gewohnheit.

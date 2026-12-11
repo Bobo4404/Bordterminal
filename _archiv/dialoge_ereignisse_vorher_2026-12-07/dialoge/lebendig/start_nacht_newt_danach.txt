@@ -1,0 +1,10 @@
+# Nachts, wenn das Summen schon bekannt ist.
+TITEL: Newt in der Nacht, spaeter
+AN: newt
+AUSLOESER: start
+BEDINGUNG: nacht
+BEDINGUNG: merker summen_gehoert
+CHANCE: 35
+
+MELDUNG: Es summt wieder. Ich sag es nur. Du musst nichts machen.
+MELDUNG: Noch wach? Ich auch. Heute ist es leiser. Das ist fast schlimmer.

@@ -1,0 +1,3 @@
+﻿Alte Kopien vom 20./22.10.2026, am 07.12.2026 hierher verschoben.
+Die aktuellen Fassungen liegen in durchsagen/ und geschichten/.
+Der Ordner beginnt mit _ und wird darum vom Bordterminal nicht gelesen.

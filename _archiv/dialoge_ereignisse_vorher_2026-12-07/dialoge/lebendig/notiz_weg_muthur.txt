@@ -1,0 +1,14 @@
+# Die ersten geloeschten Notizen kommentiert die Bordanlage und zaehlt mit.
+TITEL: Bordanlage zu geloeschten Notizen
+KANAL: muthur
+AUSLOESER: notiz_geloescht
+BEDINGUNG: zaehler notizen_geloescht < 3
+CHANCE: 70
+
+MELDUNG: Notiz entfernt. Ich habe sie vorher gelesen. Aus Gründen der
+         Datensicherheit.
+MELDUNG: Gelöscht. Was nicht mehr existiert, kann auch nicht mehr stören.
+MELDUNG: Die Notiz ist fort, {anrede}. Mein Gedächtnis ist davon nicht
+         betroffen.
+
+ZAEHLE: notizen_geloescht +1

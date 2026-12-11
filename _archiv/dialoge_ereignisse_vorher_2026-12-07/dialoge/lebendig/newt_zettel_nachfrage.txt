@@ -1,0 +1,12 @@
+# Wer erst nein gesagt hat, kann spaeter nachfragen.   @n zettel
+TITEL: Newt zeigt den Zettel doch noch
+AN: newt
+STICHWORT: zettel, dose
+BEDINGUNG: merker zettel_ungelesen
+
+FRAGE: Den Zettel? Hab ich noch. Soll ich ihn dir jetzt vorlesen?
+JA: Da steht: Nicht Ash fragen. Mehr nicht.
+NEIN: Okay. Er bleibt in der Dose.
+
+SETZE_JA: fremder_zettel
+LOESCHE_JA: zettel_ungelesen

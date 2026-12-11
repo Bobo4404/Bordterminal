@@ -1,0 +1,13 @@
+# Zweiter oder spaeterer Start am selben Tag.
+TITEL: Zurueck am Terminal
+KANAL: muthur
+AUSLOESER: start
+BEDINGUNG: nicht erster_start_heute
+CHANCE: 45
+
+MELDUNG: Willkommen zurück, {anrede}. Während Ihrer Abwesenheit ist nichts
+         passiert. Fast nichts.
+MELDUNG: Sitzung wiederaufgenommen. Ihr Platz war unbesetzt. Newt hat gefragt,
+         ob sie solange tippen darf. Ich habe abgelehnt.
+MELDUNG: Da sind Sie ja wieder. Ich habe die Zeit genutzt, um die Notizen
+         alphabetisch zu sortieren. Und dann wieder zurück.

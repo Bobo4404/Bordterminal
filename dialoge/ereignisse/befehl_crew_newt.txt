@@ -1,0 +1,10 @@
+# Personalakten oder Besatzungsliste angesehen.
+TITEL: Newt schaut mit
+AN: newt
+AUSLOESER: befehl crew, befehl akte
+CHANCE: 35
+
+MELDUNG: Steht in meiner Akte, dass ich die Beste im Verstecken bin? Sollte da
+         stehen.
+MELDUNG: Ashs Akte ist komisch. Da steht fast nichts drin. Und das, was drin
+         steht, ist geschwärzt.

@@ -1,0 +1,9 @@
+# Ein Eintrag wurde verschoben (nicht nach Erledigt).
+TITEL: Umsortiert
+KANAL: muthur
+AUSLOESER: eintrag_verschoben
+CHANCE: 20
+
+MELDUNG: Verschoben. Arbeit, die sich bewegt, ist fast so gut wie Arbeit, die
+         fertig wird.
+MELDUNG: Neue Spalte, gleiche Aufgabe. Ich habe es vermerkt.

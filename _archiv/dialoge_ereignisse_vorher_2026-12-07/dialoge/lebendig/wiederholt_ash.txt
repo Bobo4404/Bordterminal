@@ -1,0 +1,8 @@
+TITEL: Ash bei wiederholter Frage
+AN: ash
+AUSLOESER: wiederholt
+
+MELDUNG: Sie wiederholen sich. Das ist kein Vorwurf. Ich notiere es nur.
+MELDUNG: Dieselbe Frage, dieselbe Antwort. Interessant ist allein, warum
+         Sie eine andere erwartet haben.
+MELDUNG: Ich hatte Sie durchaus verstanden. Beim ersten Mal.

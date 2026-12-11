@@ -1,0 +1,14 @@
+# Erster Start des Tages am Morgen. MU/TH/UR begruesst die Schicht.
+TITEL: Schichtbeginn
+KANAL: muthur
+AUSLOESER: start
+BEDINGUNG: erster_start_heute
+BEDINGUNG: morgen
+CHANCE: 60
+
+MELDUNG: Guten Morgen, {anrede}. Schichtbeginn um {zeit} vermerkt. Im Logbuch
+         warten {offen_text}. Die Kaffeemaschine ist bereits informiert.
+MELDUNG: Systeme hochgefahren, Besatzung wach, Kaffee in Arbeit. {offen_text}
+         liegen bereit. Ich empfehle, mit dem kleinsten anzufangen.
+MELDUNG: Neuer Tag an Bord der {schiff}. Die Nacht verlief ohne Zwischenfälle,
+         soweit mir bekannt ist. Mir ist nicht alles bekannt.

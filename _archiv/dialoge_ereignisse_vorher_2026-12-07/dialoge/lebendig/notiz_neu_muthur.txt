@@ -1,0 +1,10 @@
+# Selten kommentiert die Bordanlage eine neue Notiz.
+TITEL: Bordanlage zu neuen Notizen
+KANAL: muthur
+AUSLOESER: notiz_neu
+CHANCE: 15
+
+MELDUNG: Notiz gespeichert. Ich habe sie gelesen. Das war nicht
+         erforderlich, aber effizient.
+MELDUNG: Abgelegt. Ich erinnere Sie daran, falls Sie es vergessen. Ich
+         vergesse nicht.

@@ -1,0 +1,10 @@
+# Unbekannter Befehl. Manchmal kommentiert Newt.
+# (Ihr Angebot, einen Spickzettel zu schreiben, ist jetzt eine eigene
+#  Geschichte: geschichten/spickzettel/)
+TITEL: Newt und der Tippfehler
+AN: newt
+AUSLOESER: falsche_eingabe
+CHANCE: 25
+
+MELDUNG: Hihi. Das war kein Befehl. Das war Buchstabensuppe.
+MELDUNG: Das Terminal hat geguckt wie Ash, wenn man ihn was Persönliches fragt.

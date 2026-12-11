@@ -1,0 +1,16 @@
+# Ash hat es mitbekommen. Folgt sofort auf 03b (ja).
+TITEL: Ash will die Liste
+AN: ash
+
+FRAGE: Das Kind hat versucht, eine Konzernanweisung aufzurufen. Ein
+       Versehen, sicher. Soll ich die Liste an mich nehmen? Nur damit sie
+       nicht in falsche Hände gerät.
+JA: Danke. Ich kümmere mich darum. Diskret. Sie hat kaum geweint.
+NEIN: Wie Sie meinen. Ich habe es dennoch notiert. Für den Fall der Fälle.
+
+SETZE_JA: ash_hat_liste
+ZAEHLE_JA: ash_zufrieden +1
+ZAEHLE_JA: vertrauen_newt -1
+SPAETER_JA: spickzettel_05 nach 5
+ZAEHLE_NEIN: ash_zufrieden -1
+ZAEHLE_NEIN: vertrauen_newt +1

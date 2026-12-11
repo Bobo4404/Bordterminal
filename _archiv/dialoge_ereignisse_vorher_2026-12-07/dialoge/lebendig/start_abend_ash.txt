@@ -1,0 +1,13 @@
+# Ash ist abends noch im Labor.
+TITEL: Ash am Abend
+AN: ash
+AUSLOESER: start
+BEDINGUNG: abend
+CHANCE: 40
+
+MELDUNG: Guten Abend. Ich sehe, Sie arbeiten noch. Ich ebenfalls. Wir müssen
+         uns dabei nicht stören.
+MELDUNG: Sie sind spät dran, Dave. Ich habe mir erlaubt, Ihre offenen Posten
+         schon einmal durchzusehen. Es sind {offen}.
+MELDUNG: Guten Abend. Das Labor ist um diese Zeit angenehm ruhig. Bleiben Sie
+         ruhig an Ihrem Terminal.

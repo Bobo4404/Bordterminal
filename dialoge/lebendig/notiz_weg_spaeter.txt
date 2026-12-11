@@ -1,0 +1,9 @@
+# Danach nur noch gelegentliche Bemerkungen.
+TITEL: Newt zu weiteren geloeschten Notizen
+AN: newt
+AUSLOESER: notiz_geloescht
+BEDINGUNG: merker newt_sammelt_zettel
+CHANCE: 30
+
+MELDUNG: Hab ihn. Liegt in der Dose.
+MELDUNG: Noch einer. Die Dose wird langsam voll.

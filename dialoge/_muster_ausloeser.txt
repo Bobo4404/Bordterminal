@@ -1,0 +1,82 @@
+# ===========================================================================
+#  MUSTER: AUSLOESER
+#  Kommt nicht zufaellig, sondern genau dann, wenn etwas passiert.
+#  Zum Benutzen: kopieren und umbenennen, z.B. nach notiz_weg.txt
+# ===========================================================================
+
+TITEL: <Wofuer ist diese Datei>
+
+# Wer spricht. Entweder die Zentrale / Bordanlage ...
+KANAL: muthur
+# ... oder jemand aus der Besatzung (dann KANAL loeschen):
+# AN: ripley
+
+# Worauf die Datei wartet. Mehrere mit Komma getrennt. Liste unten.
+AUSLOESER: notiz_geloescht
+
+# Optional: nur wenn das zusaetzlich gilt.
+BEDINGUNG: immer
+
+# Wie oft in Prozent. 100 = jedes Mal. Weglassen heisst 100.
+CHANCE: 50
+
+# MELDUNG fuer einen Kommentar, oder FRAGE + JA + NEIN fuer eine Rueckfrage.
+MELDUNG: <Dein erster Text.>
+MELDUNG: <Dein zweiter Text. Diese Zeile darfst du auch loeschen.>
+
+# Optional: mitzaehlen, damit eine andere Datei spaeter uebernimmt.
+# Die andere Datei prueft dann:  BEDINGUNG: zaehler <name> >= 3
+# ZAEHLE: <name> +1
+
+
+# Optional: wie oft hoechstens.  tag = einmal am Tag,  sitzung = einmal pro
+# Start,  immer = nur ein einziges Mal ueberhaupt.
+# EINMAL: tag
+
+
+# ---------------------------------------------------------------------------
+#  AUSLOESER kann sein (mehrere mit Komma, der erste passende gewinnt):
+#
+#  ZEIT UND SITZUNG
+#    start              nach dem Hochfahren (mit BEDINGUNG morgen, nacht ...)
+#    tageszeit_wechsel  waehrend der Arbeit beginnt Mittag, Abend, Nacht ...
+#    sitzung_lang       das Terminal laeuft seit 45, 90, 135 ... Minuten
+#    zufall             zwischendurch, wie eine Durchsage - auch mit AN:
+#
+#  JEDER BEFEHL
+#    befehl <name>      nach diesem Befehl, z.B.  befehl scan, befehl fin
+#
+#  LOGBUCH
+#    eintrag_neu  eintrag_erledigt  eintrag_verschoben  eintrag_geloescht
+#    alles_erledigt  rueckgaengig  ausgebucht  logbuch_gewechselt  export
+#
+#  NOTIZEN UND KALENDER
+#    notiz_neu  notiz_geloescht  notiz_angepinnt
+#    termin_neu  termin_geloescht  regel_neu  regel_geloescht  regel_pausiert
+#
+#  FINANZEN UND EINKAUF
+#    ausgabe  einnahme  fixkosten  posten_geloescht
+#    einkauf_neu  einkauf_abgehakt  einkauf_geloescht  einkauf_geleert
+#
+#  BEDIENUNG
+#    falsche_eingabe    ein Befehl, den es nicht gibt
+#    fehler             ein Befehl ging schief (falsche ID ...)
+#    befehl_wiederholt  genau dieselbe Eingabe zweimal hintereinander
+#    thema_gewechselt   Farbschema mit t gewechselt
+#    wiederholt         dieselbe Ansprache (@r hallo) zweimal. Braucht AN:
+#
+#  ZAHLEN FUER BEDINGUNG  (auch <= > < =)
+#    stunde >= 22       Uhrzeit, 0 bis 23
+#    minuten >= 90      so lange laeuft das Terminal schon
+#    befehle >= 10      Befehle in dieser Sitzung
+#    fehler >= 3        Fehleingaben hintereinander
+#    serie >= 3         in dieser Sitzung erledigte Eintraege
+#    offen >= 10        offene Eintraege
+#    ueberfaellig >= 3  ueberfaellige Eintraege
+#    erledigt >= 2      heute erledigte Eintraege
+#  Dazu:  erster_start_heute  (der erste Start des Tages)
+#
+#  Pro Eingabe kommt hoechstens ein Dialog. Passen mehrere Dateien, wuerfelt
+#  jede ihre CHANCE, unter den uebrigen entscheidet das GEWICHT.
+#  Beispiele liegen in dialoge/lebendig/ und dialoge/ereignisse/.
+# ===========================================================================

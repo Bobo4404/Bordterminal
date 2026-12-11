@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# persoenliche Daten bleiben lokal
+daten/
+sitreps/
+berichtshefte/
+ToDo´s/

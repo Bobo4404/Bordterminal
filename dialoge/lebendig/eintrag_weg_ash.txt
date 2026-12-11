@@ -1,0 +1,9 @@
+# Ash hebt auf, was geloescht wird.
+TITEL: Ash zu geloeschten Eintraegen
+AN: ash
+AUSLOESER: eintrag_geloescht
+CHANCE: 25
+
+MELDUNG: Ich habe mir erlaubt, eine Kopie des gelöschten Eintrags
+         aufzubewahren. Nur der Vollständigkeit halber.
+MELDUNG: Gelöscht, ja. Verschwunden ist an Bord allerdings selten etwas.

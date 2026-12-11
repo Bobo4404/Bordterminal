@@ -1,0 +1,10 @@
+# Eine Ausgabe wurde gebucht.
+TITEL: Der Konzern sieht die Ausgabe
+KANAL: wy
+AUSLOESER: ausgabe
+CHANCE: 35
+
+MELDUNG: Ausgabe registriert. Weyland-Yutani empfiehlt Konsum ausschließlich
+         bei konzerneigenen Händlern.
+MELDUNG: Ihre Ausgabe wurde analysiert. Ein passendes Angebot aus dem
+         Konzernkatalog wurde Ihrem Profil hinzugefügt.

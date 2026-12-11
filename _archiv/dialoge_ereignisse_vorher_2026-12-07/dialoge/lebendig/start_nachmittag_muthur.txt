@@ -1,0 +1,11 @@
+# Nachmittags meldet sich die Bordanlage kurz.
+TITEL: Bordanlage am Nachmittag
+KANAL: muthur
+AUSLOESER: start
+BEDINGUNG: nachmittag
+CHANCE: 30
+
+MELDUNG: Willkommen zurück, {anrede}. Während Ihrer Abwesenheit ist nichts
+         geschehen, das Sie wissen müssten.
+MELDUNG: Bordzeit {zeit}. Bisher {erledigt_text} abgeschlossen. Der Tag ist
+         noch nicht verloren.

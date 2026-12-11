@@ -1,0 +1,14 @@
+# Ash meldet sich zwischendurch.
+TITEL: Ash zwischendurch
+AN: ash
+AUSLOESER: zufall
+GEWICHT: 2
+CHANCE: 70
+
+MELDUNG: Ich bin im Labor. Falls Sie mich suchen. Sie suchen mich nicht. Ich
+         weiß.
+MELDUNG: Wussten Sie, dass Sie beim Tippen leise summen? Nein? Interessant.
+MELDUNG: Die Proben im Kühlfach sind stabil. Es gibt keine Proben im Kühlfach.
+         Vergessen Sie das.
+MELDUNG: Ich habe Ihre letzte Notiz gelesen. Versehentlich. Sie war sehr
+         aufschlussreich.

@@ -1,0 +1,18 @@
+# ===========================================================================
+# SZENE 2: Befund aus Frachtraum 2
+# Meldet sich automatisch nach 4 Eingaben (über SPAETER_JA aus frachtraum_01)
+# ===========================================================================
+
+TITEL: Befund aus Frachtraum 2
+AN: ripley
+FRAGE: Bin unten. Behaelter 09-Siphon hat ein Leck, organischer Bio-Film tritt aus. Sollen wir die Deck-Isolierung aktivieren?
+JA: Schleuse gesperrt. Ich trage die Schottsperre im Logbuch ein.
+NEIN: Dein Risiko. Ich sichere nur die Aussendichtung ab.
+LOESCHE: ripley_unterwegs
+SETZE: frachtraum_geprueft
+SETZE_JA: ladung_gesichert
+SETZE_NEIN: leck_ignoriert
+ZAEHLE_JA: vertrauen_ripley +1
+ZAEHLE_NEIN: vertrauen_ripley -1
+WEITER_JA: ash_einmischung
+WEITER_NEIN: wy_anweisung

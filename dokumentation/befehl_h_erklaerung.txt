@@ -1,0 +1,249 @@
+==============================================================================
+ BORDTERMINAL - DER BEFEHL "h" (HILFE), VOLLSTAENDIG ERKLAERT
+ Stand: 02.11.2026, ausgewertet aus bordterminal.py
+==============================================================================
+
+TEIL 1: WAS "h" SELBST TUT
+------------------------------------------------------------------------------
+
+Eingabe:   h
+Argumente: keine. Alles, was hinter "h" steht (z.B. "h kalender"), wird
+           ignoriert. Es gibt keine Hilfe zu einzelnen Befehlen, "h" zeigt
+           immer die komplette Uebersicht.
+
+Ablauf im Code (bordterminal.py, Hauptschleife, ca. Zeile 7925):
+
+    elif cmd == "h":
+        klang("ansicht")
+        schreibe(f"{HELL}{HILFE}{RESET}")
+        continue
+
+  1. Es wird der Klang "ansicht" gespielt (kurzer Ton, den das Terminal
+     immer beim Zeichnen einer Ansicht nutzt; definiert in klaenge.py).
+  2. Der Text aus der Konstante HILFE (ca. Zeile 7135) wird in der hellen
+     Textfarbe des aktiven Farbthemas ausgegeben (HELL ... RESET).
+  3. "continue": Danach wird das Logbuch NICHT neu gezeichnet und es wird
+     NICHT gespeichert. Die Hilfe bleibt einfach auf dem Bildschirm stehen,
+     bis du den naechsten Befehl eingibst.
+
+Weitere Details:
+  - Gross-/Kleinschreibung ist egal: "H" funktioniert genauso.
+  - "h" steht in der Menge BEFEHLE (Zeile 310). Deshalb wird es beim
+    Tippen als Befehl erkannt (Eingabezeile wird fett) und es wird nie als
+    Antwort auf eine offene Rueckfrage (ja/nein) missverstanden.
+  - Ab Bewusstseinsstufe 2 von MU/TH/UR kann die Bordanlage vor jedem
+    Befehl, also auch vor "h", gelegentlich (ca. 12 % Chance) kurz
+    zoegern und einen leisen Funkspruch einwerfen. Ausgefuehrt wird der
+    Befehl trotzdem.
+  - Es gibt keine Aliase: "hilfe", "help" oder "?" sind KEINE Befehle.
+  - Den Hilfetext aendern: einfach den Text zwischen  HILFE = """  und
+    den schliessenden  """  in bordterminal.py bearbeiten.
+
+
+TEIL 2: DER HILFETEXT, ABSCHNITT FUER ABSCHNITT ERLAEUTERT
+------------------------------------------------------------------------------
+Schreibweise: <...> = Pflichtangabe, die du einsetzt. "|" = eins von beiden.
+
+---- UEBERSICHT --------------------------------------------------------------
+  home            Startbildschirm: offene Auftraege, was heute ansteht,
+                  Notizen und Schiffszustand auf einen Blick.
+
+---- KALENDER ----------------------------------------------------------------
+  heute           Alles fuer heute: Termine, Fristen, angepinnte Notizen.
+  k               Kalender als Monatsansicht (aktueller Monat).
+  k <monat>       Anderer Monat, relativ (k +1, k -1) oder absolut
+                  (k 2026-12).
+  ka <kurz>       Termin anlegen (Kurzform siehe Teil 3).
+  kl <id>         Termin mit dieser Nummer loeschen.
+
+---- REGELN (WIEDERKEHRENDE TERMINE) -----------------------------------------
+  r               Alle Regeln anzeigen.
+  ra <kurz>       Regel anlegen, z.B. Schule jeden Werktag (Kurzform Teil 3).
+  rl <id>         Regel loeschen.
+  rx <id> <von> <bis>
+                  Zeitraum fuer eine Regel sperren, z.B. Ferien: In dem
+                  Zeitraum entfaellt der wiederkehrende Termin.
+
+---- AUSBILDUNGSNACHWEIS (BERICHTSHEFT) --------------------------------------
+  bh              Berichtsheft der laufenden Woche ausfuellen.
+  bh faellig      Genau die Woche, die "der Konzern" (W-Y) gerade anmahnt.
+  bh -1           Vorige Woche; -2, -3 usw. gehen weiter zurueck.
+  bh kw42         Bestimmte Kalenderwoche.
+  bh 13.10.       Die Woche, in der dieses Datum liegt.
+  bh liste        Alle bisher erzeugten Hefte (Ordner berichtshefte/).
+
+---- NOTIZBLOCK --------------------------------------------------------------
+  n               Notizen anzeigen.
+  n <text>        Notiz anlegen. Mit @name ordnest du sie einem
+                  Besatzungsmitglied zu (z.B. n Oel bestellen @ripley).
+  nf <text>       Notizen nach Text durchsuchen.
+  np <id>         Notiz anpinnen oder wieder loesen. Angepinnte Notizen
+                  erscheinen bei "s", "heute" und "home".
+  nl <id>         Notiz loeschen.
+
+---- AUFGABEN (SCHIFF UND LOGBUCH) -------------------------------------------
+  s               Logbuch (Kanban-Board) anzeigen, darunter heutige
+                  Termine und angepinnte Notizen.
+  scan            Schiffsdiagnose: Rumpf, Kraftstoff, CO2, Organismen, Funk.
+  map             Schiffskarte; kontaminierte Bereiche blinken rot.
+  radar           Rundsuchlauf: offene Auftraege erscheinen als Kontakte
+                  auf einem Radarschirm.
+  sitrep          Lagebericht fuer heute, wird zusaetzlich als Datei in
+                  sitreps/ gespeichert.
+  purge           Lueftung purgen, hilft gegen Makroorganismen.
+  dekon           Dekontamination, hilft gegen Mikroorganismen.
+  crew            Besatzungsliste.
+  crew <name>     Personalakte plus alle Eintraege dieser Person.
+  akte <name>     Nur die Personalakte.
+
+---- KONZERN UND TERMINAL ----------------------------------------------------
+  wy              Internes Rundschreiben der Weyland-Yutani Corp.
+  wy an|aus       Durchsagen der Zentrale ein- oder ausschalten.
+  ja | nein       Auf eine Rueckfrage antworten. Es gehen auch
+                  Varianten wie ok, klar, negativ ...
+  dialog          Eigene Dialoge aus dialoge/ auflisten und auf Fehler
+                  pruefen.
+  dialog <name>   Einen eigenen Dialog sofort abspielen.
+  dialog neu <muster> <name>
+                  Neue Dialogdatei aus einem Blanko-Muster anlegen,
+                  z.B. dialog neu szene reaktor_03.
+                  Muster: durchsage, frage, szene, kette, partner.
+
+---- JEMANDEN ANSPRECHEN -----------------------------------------------------
+  @<kuerzel> <thema>   Eine Figur ansprechen. Kuerzel:
+                  @m = MU/TH/UR (Bordcomputer)   @w = Zentrale (W-Y)
+                  @r = Ripley    @a = Ash    @n = Newt    @d = Dave (du selbst)
+                  Themen: hallo, danke, report, status, wer, sorry, bye
+                  Beispiele: @m hallo, @r report, @a status, @d wer
+  @r reaktor      Statt eines Themas ein Stichwort nennen und damit die
+                  Geschichte erkunden.
+  @reboot         Bordanlage zuruecksetzen, falls MU/TH/UR "eigene Wege
+                  geht" (setzt die Bewusstseinsstufe auf 0; auch "neustart").
+  story           Was bisher geschah: Merker, Verhaeltnisse zu den Figuren,
+                  Auftraege.
+  story zurueck   Ganze Geschichte auf Anfang setzen.
+  story zurueck <name>   Nur diesen einen Merker loeschen.
+  Alle Antworten der Figuren stehen als Textdateien in dialoge/ und
+  lassen sich dort aendern.
+
+  freigabe        Deine Sicherheitsfreigabe und was fuer die naechste
+                  Stufe noch fehlt (schaltet z.B. Farbthemen frei).
+  crt an|aus      Roehrenmonitor-Effekte (Flimmern, Scanlines) an/aus.
+  ai an|aus       Eigeninitiative von MU/TH/UR (spontane Meldungen) an/aus.
+  schoner         Bildschirmschoner sofort zeigen.
+  schoner an|aus  Schoner nach 5 Minuten Ruhe automatisch, oder nie.
+  klang           Tonausgabe: Zustand und alle Schalter.
+  klang an|aus    Ton komplett ein/aus.
+  klang tasten an|aus   Tastenklick beim Schreiben ein/aus.
+  klang test      Alle Signale nacheinander anhoeren.
+  art             Bildarchiv: welche ASCII-Motive vorliegen.
+  art <name>      Ein Bild anzeigen (Dateien in ASCII_Art/).
+  ausbuchen       Alle erledigten Jobs archivieren und aus dem Logbuch
+                  nehmen.
+  ausbuchen 30    Nur Jobs, die laenger als 30 Tage erledigt sind.
+                  Kurzform fuer ausbuchen: ab
+
+---- FINANZEN ----------------------------------------------------------------
+  fin             Monatsbilanz: Einnahmen, Ausgaben, Saldo, Kategorien.
+  fin <monat>     Anderer Monat (fin +1, fin 2026-12).
+  fix -450 Miete #Wohnen
+                  Fixkosten, wiederholen sich jeden Monat. #Wort = Kategorie.
+  fix +1050 Verguetung
+                  Festes Einkommen. Das Plus vor dem Betrag entscheidet:
+                  ohne "+" ist es immer eine Ausgabe.
+  aus 43,20 Einkauf #Essen
+                  Einmalige Ausgabe, heute gebucht (Komma oder Punkt).
+  ein 50 Geburtstag
+                  Einmalige Einnahme, heute gebucht.
+  finl <id>       Posten loeschen.
+
+---- SPARZIELE ---------------------------------------------------------------
+  ziel            Alle Ziele mit Fortschrittsbalken und Hochrechnung.
+  ziel neu 2500 Fuehrerschein 2027-03-01
+                  Neues Ziel: Betrag, Name, Frist (Frist optional).
+  ziel ein <id> <betrag>   Auf ein Ziel einzahlen.
+  ziel weg <id>   Ziel loeschen.
+
+---- EINKAUFSLISTE -----------------------------------------------------------
+  ek              Liste anzeigen; Abgehaktes erscheint durchgestrichen.
+  ek 2x Milch     Posten anlegen, die Menge (2x) wird erkannt.
+  ekh <id>        Abhaken oder wieder oeffnen.
+  ekl <id>        Posten loeschen.
+  ekx             Alles Abgehakte entfernen.
+
+---- LOGBUCH-GRUNDBEFEHLE ----------------------------------------------------
+(Im Hilfetext stehen diese direkt unter der Einkaufsliste, gehoeren aber
+ zum Logbuch/Kanban-Board.)
+  t               Farbthema wechseln (Start: DISCOVERY). Wechselt reihum
+                  durch alle freigeschalteten Themen; gesperrte werden
+                  gezaehlt und auf "freigabe" verwiesen.
+  f <text>        Eintraege suchen; ohne Text werden alle gezeigt.
+  a               Eintrag anlegen, Schritt fuer Schritt abgefragt.
+  a <kurz>        Eintrag in einem Rutsch (Kurzform Teil 3).
+  v               Eintrag verschieben (mit Abfrage).
+  v <id> <spalte> Direkt verschieben, z.B. v 5 4 = Eintrag 5 nach ERLEDIGT.
+  l               Eintrag loeschen (mit Abfrage).
+  l <id>          Direkt loeschen.
+  u               Letzte Aktion rueckgaengig machen.
+  b               Alle Logbuecher (Boards) auflisten.
+  b <name>        Anderes Logbuch oeffnen; existiert es nicht, wird es neu
+                  angelegt. Zurueck zum urspruenglichen: b standard
+  e               Logbuch als Markdown-Datei exportieren.
+  h               Diese Hilfe.
+  q               Beenden (speichert vorher).
+
+---- SPALTEN DES LOGBUCHS ----------------------------------------------------
+  1 BEFEHLE       Anweisungen der Bruecke (Eingang / To-do)
+  2 WARTUNG       Laufende Wartung (in Arbeit)
+  3 REPARATUR     Schadensbehebung (dringend / Stoerung)
+  4 ERLEDIGT      Abgeschlossene Jobs
+
+Und ganz am Ende: Du kannst auch einfach "Hallo", "Danke" oder "Tschuess"
+schreiben, das Terminal antwortet darauf (bei Tschuess mit Abschied
+passend zur Tageszeit, auf Wunsch wird beendet).
+
+
+TEIL 3: DIE KURZFORMEN
+------------------------------------------------------------------------------
+
+KURZFORM FUER a (Logbuch-Eintrag):
+  Beispiel:  a 3 Hydraulikleck @ripley !3 +2
+  <nummer>   Spalte 1-4. Fehlt sie, landet der Eintrag in BEFEHLE (1).
+  @name      Besatzung: dave, ripley, ash, newt
+  !1 bis !3  Prioritaet
+  Datum      Faelligkeit: 2026-10-20, +3 (in 3 Tagen), heute, morgen,
+             oder ein Wochentag wie freitag
+  Rest       Alles uebrige wird der Titel.
+  -> Beispiel bedeutet: Spalte REPARATUR, Titel "Hydraulikleck",
+     zugeteilt an Ripley, Prioritaet 3, faellig in 2 Tagen.
+
+KURZFORM FUER ka (Termin):
+  Beispiel:  ka freitag 14:30-16:00 Zahnarzt @newt in Bonn
+  Datum      Kommt ZUERST und ist Pflicht.
+  HH:MM      Optional, auch als Spanne HH:MM-HH:MM.
+  in <ort>   Optional; alles hinter "in" ist der Ort.
+  @name      Optional.
+
+KURZFORM FUER ra (Regel):
+  Beispiele: ra mo-fr 08:00-16:26 Schule @ash in Berufsschule
+             ra mi,fr 19:30-22:00 Fussballtraining @newt
+  Tage       Kommen ZUERST: mo-fr, mi,fr, werktags, wochenende, taeglich
+  HH:MM      Optional, auch als Spanne.
+  +feiertage Regel gilt auch an Feiertagen (sonst entfaellt sie dort).
+
+
+TEIL 4: AUFFAELLIGKEITEN IM HILFETEXT (KEINE FEHLER IM PROGRAMM)
+------------------------------------------------------------------------------
+  - "t" steht doppelt drin: einmal als "FARBSCHEMA WECHSELN (START:
+    DISCOVERY)" und einmal als "FARBTHEMA WECHSELN". Beides ist derselbe
+    Befehl. Eine der beiden Zeilen koennte raus.
+  - Die Logbuch-Grundbefehle (t, f, a, v, l, u, b, e, h, q) haben keine
+    eigene Ueberschrift und stehen direkt unter EINKAUFSLISTE. Sie wirken
+    dadurch wie Einkaufslisten-Befehle. Eine Zwischenueberschrift wie
+    "LOGBUCH:" wuerde das klarer machen.
+  - Die Zeilen ab "freigabe" bis "ausbuchen" stehen unter "JEMANDEN
+    ANSPRECHEN", gehoeren inhaltlich aber zu "KONZERN UND TERMINAL".
+  - Ostereier und geheime Eingaben werden absichtlich nicht aufgelistet.
+
+Wenn du willst, kann ich den Hilfetext entsprechend aufraeumen.
+==============================================================================

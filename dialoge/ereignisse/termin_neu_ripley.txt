@@ -1,0 +1,9 @@
+# Ein Termin wurde eingetragen.
+TITEL: Ripley und der neue Termin
+AN: ripley
+AUSLOESER: termin_neu
+CHANCE: 35
+
+MELDUNG: Neuer Termin, gesehen. Ich erinnere dich, falls die Anlage es
+         vergisst.
+MELDUNG: Steht im Kalender. Dann muss er nur noch im Kopf ankommen.

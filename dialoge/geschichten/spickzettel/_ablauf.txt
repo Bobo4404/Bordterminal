@@ -1,0 +1,30 @@
+# ===========================================================================
+#  GESCHICHTE: NEWTS SPICKZETTEL          (nur Notiz, wird nicht gelesen)
+# ---------------------------------------------------------------------------
+#  Startet nach einem Tippfehler (falsche_eingabe).
+#
+#  spickzettel_01  Newt: Soll ich dir die Befehle aufschreiben?
+#     nein -> Ende. Newt fragt fruehestens morgen wieder.
+#     ja   -> 3 Eingaben spaeter:
+#  spickzettel_02  MU/TH/UR: Newt will das Befehlsverzeichnis. Darin stehen
+#                  Befehle der Konzern-Freigabe. Vorher entfernen?
+#     ja   -> 4 Eingaben spaeter  spickzettel_03a  Newt klebt den Zettel an
+#             den Bildschirm. Ende, gutes Ende.
+#     nein -> 4 Eingaben spaeter  spickzettel_03b  Newt: Da steht ein
+#             komischer Befehl, 'sonderorder 937'. Ausprobieren?
+#        nein -> Newt streicht ihn durch, merkt ihn sich aber.
+#        ja   -> sofort  spickzettel_04  Ash: Soll ich die Liste einziehen?
+#           ja   -> 5 Eingaben spaeter  spickzettel_05  Ripley ist wuetend
+#                   auf Ash und will wissen, was 937 ist.
+#           nein -> Ash notiert es. Newt behaelt die Liste.
+#
+#  NACHKLANG (kommt von selbst, wenn die Merker passen)
+#    spickzettel_hilfe   MU/TH/UR, wenn du h tippst, obwohl der Zettel klebt
+#    spickzettel_wy      Zentrale fragt nach der vollstaendigen Liste
+#    spickzettel_ash     Ash, spaeter: hat Newt den Befehl noch im Kopf?
+#
+#  Merker: spickzettel_laeuft, spickzettel_fertig, liste_bereinigt,
+#          liste_vollstaendig, newt_kennt_937, newt_hat_937, ash_hat_liste,
+#          ripley_misstraut_ash, spickzettel_gemahnt
+#  Zuruecksetzen zum Neu-Spielen:  story reset  (oder einzelne Merker)
+# ===========================================================================

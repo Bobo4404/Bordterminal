@@ -1,0 +1,17 @@
+# Der Abend beginnt. Ripley fragt nach Feierabend.
+TITEL: Ripley am Abend
+AN: ripley
+AUSLOESER: tageszeit_wechsel, zufall
+BEDINGUNG: abend
+EINMAL: tag
+CHANCE: 70
+GEWICHT: 4
+
+FRAGE: Dave, es ist schon {zeit}. Machst du bald Schluss für heute?
+FRAGE: Die Hälfte der Besatzung schläft schon. Bist du für heute durch?
+JA: Gut. Schreib dir auf, wo du aufgehört hast, dann bist du morgen schneller
+    drin. Und dann q.
+NEIN: Okay. Aber nicht mehr bis tief in die Nacht. Ich sag es nur einmal.
+
+ZAEHLE_JA: vertrauen_ripley +1
+SETZE_NEIN: ueberstunden_heute

@@ -1,0 +1,10 @@
+# Zweimal dasselbe zu Ripley gesagt. Sie zaehlt mit.
+TITEL: Ripley bei wiederholter Frage
+AN: ripley
+AUSLOESER: wiederholt
+BEDINGUNG: zaehler nachfragen_ripley < 2
+
+MELDUNG: Das hast du gerade schon gefragt. Die Antwort ist dieselbe.
+MELDUNG: Dave. Noch mal dasselbe? Ich hab dich beim ersten Mal verstanden.
+
+ZAEHLE: nachfragen_ripley +1

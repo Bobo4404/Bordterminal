@@ -1,0 +1,11 @@
+# Am Wochenende bemerkt es die Zentrale.
+TITEL: Zentrale am Wochenende
+KANAL: wy
+AUSLOESER: start
+BEDINGUNG: wochenende
+CHANCE: 40
+
+MELDUNG: Die Zentrale stellt fest, dass Sie am Wochenende eingeloggt sind.
+         Mehrarbeit wird nicht vergütet, aber registriert.
+MELDUNG: Wochenenddienst erfasst. Ein Anspruch auf Ausgleich entsteht dadurch
+         nicht. Der Konzern dankt.

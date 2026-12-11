@@ -1,0 +1,12 @@
+# Mehrere ueberfaellige Eintraege.
+TITEL: Mahnung wegen Fristen
+KANAL: wy
+AUSLOESER: befehl s, start, zufall
+BEDINGUNG: ueberfaellig >= 3
+EINMAL: tag
+CHANCE: 50
+
+MELDUNG: {ueberfaellig_text}. Die Zentrale geht von einem technischen Fehler
+         aus. Bitte bestätigen Sie den technischen Fehler bis Schichtende.
+MELDUNG: Ihre Fristenquote liegt unter dem Flottendurchschnitt. Der
+         Flottendurchschnitt ist ebenfalls enttäuschend.

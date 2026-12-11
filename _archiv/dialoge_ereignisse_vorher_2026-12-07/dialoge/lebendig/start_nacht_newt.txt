@@ -1,0 +1,21 @@
+# Nachts ist Newt auch wach. Erste Szene der Geschichte um das Summen.
+#   ja  -> Merker summen_gehoert. Danach reagiert Ripley auf  @r summen
+#          und die Bordanlage streitet es gelegentlich von selbst ab.
+TITEL: Newt in der Nacht
+AN: newt
+AUSLOESER: start
+BEDINGUNG: nacht
+BEDINGUNG: nicht merker summen_gehoert
+CHANCE: 60
+
+FRAGE: Du bist auch noch wach? Ich kann nicht schlafen. Da ist wieder dieses
+       Summen in der Wand. Hörst du es auch?
+FRAGE: Dave? Gut, dass du da bist. Es summt wieder. Hinter der Verkleidung
+       bei Schacht C. Hörst du das auch?
+
+JA: Dann bilde ich es mir nicht ein. Sag es Ripley. Aber nicht über die
+    Bordanlage.
+NEIN: Okay. Vielleicht ist es auch nur die Lüftung. Ich bleib trotzdem wach.
+
+SETZE_JA: summen_gehoert
+ZAEHLE_JA: vertrauen_newt +1

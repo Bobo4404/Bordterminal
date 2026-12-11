@@ -1,0 +1,15 @@
+# Newt meldet sich zwischendurch.
+TITEL: Newt zwischendurch
+AN: newt
+AUSLOESER: zufall
+GEWICHT: 2
+CHANCE: 70
+
+MELDUNG: Darf ich auf deinen Stuhl, wenn du fertig bist? Ich drück auch nichts.
+         Fast nichts.
+MELDUNG: Ich hab im Gang eine Schraube gefunden. Ist die wichtig? Ich behalte
+         sie erstmal.
+MELDUNG: Ripley hat gesagt, ich soll dich nicht stören. Ich stör nicht. Ich
+         sag nur hallo.
+MELDUNG: Wie viele Sterne gibt es? Mehr als Einträge in deinem Logbuch? Hoffe
+         ich für dich.

@@ -1,0 +1,9 @@
+# Wiederholte Eingabe, wenn man schon eine Weile dabei ist.
+TITEL: Ripley merkt die Wiederholung
+AN: ripley
+AUSLOESER: befehl_wiederholt
+BEDINGUNG: befehle >= 6
+CHANCE: 40
+
+MELDUNG: Du hast das gerade schon aufgerufen. Alles okay? Du wirkst müde.
+MELDUNG: Wenn du es noch dreimal anschaust, wird es auch nicht kürzer, Dave.

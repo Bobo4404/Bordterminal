@@ -1,0 +1,11 @@
+# Die Bordanlage bietet bei Wiederholung eine Diagnose an.
+TITEL: Bordanlage bei wiederholter Anfrage
+AN: muthur
+AUSLOESER: wiederholt
+
+FRAGE: Identische Anfrage erneut eingegangen. Das deutet auf eine Störung
+       hin. Bei Ihnen oder bei mir. Soll ich eine Diagnose starten?
+JA: Diagnose läuft. Ich beginne mit dem Schiff.
+NEIN: Verstanden. Dann nehme ich an, dass die Störung bei Ihnen liegt.
+
+FOLGE: scan

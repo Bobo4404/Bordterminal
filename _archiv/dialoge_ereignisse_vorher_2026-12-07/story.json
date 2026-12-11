@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "merker": {
+    "reaktor_geprueft": true,
+    "kuehlleitung_gemeldet": true
+  },
+  "zaehler": {
+    "vertrauen_ripley": 2,
+    "nachfragen_ripley": 0,
+    "notizen_geloescht": 1
+  },
+  "wartend": []
+}

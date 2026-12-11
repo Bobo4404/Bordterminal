@@ -1,0 +1,14 @@
+# Mittag beginnt, waehrend man arbeitet.
+TITEL: Mittagspause
+KANAL: muthur
+AUSLOESER: tageszeit_wechsel, zufall
+BEDINGUNG: mittag
+EINMAL: tag
+GEWICHT: 4
+
+MELDUNG: Es ist {zeit}. Die Kombüse meldet warme Rationen. Ripley hat sich
+         bereits zwei genommen.
+MELDUNG: Mittagszeit, {anrede}. Ich empfehle eine Pause. Das Logbuch läuft
+         nicht weg. Ich habe nachgesehen.
+MELDUNG: Die Besatzung versammelt sich in der Messe. Ihr Platz ist frei. Ash
+         isst nicht, er sitzt nur dabei.

@@ -1,0 +1,17 @@
+# Vierte Szene: Die Zentrale vermisst ihren Sender. Kommt von selbst.
+TITEL: Die Zentrale vermisst ein Signal
+KANAL: wy
+BEDINGUNG: merker sender_abgeklemmt
+BEDINGUNG: nicht merker sender_geklaert
+GEWICHT: 4
+
+FRAGE: Die Zentrale vermisst ein Telemetriesignal aus Schacht C. Können Sie
+       bestätigen, dass an Bord keine baulichen Veränderungen vorgenommen
+       wurden?
+JA: Ihre Bestätigung wurde erfasst. Sie weicht von unseren Messwerten ab.
+    Auch das wurde erfasst.
+NEIN: Ihre Offenheit wird vermerkt. Ein Formular zur Selbstanzeige geht Ihnen
+      zu.
+
+SETZE: sender_geklaert
+ZAEHLE_NEIN: vertrauen_ripley +1

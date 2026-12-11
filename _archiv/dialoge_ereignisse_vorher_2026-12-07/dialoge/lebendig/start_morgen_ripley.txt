@@ -1,0 +1,12 @@
+# Ripley ist morgens schon da. Kommt nur manchmal, direkt nach dem Start.
+TITEL: Ripley am Morgen
+AN: ripley
+AUSLOESER: start
+BEDINGUNG: morgen
+CHANCE: 45
+
+MELDUNG: Morgen, Dave. Der Kaffee auf Deck B ist durch. Ob er gut ist, ist
+         eine andere Frage.
+MELDUNG: Du bist früh dran. Gut. {offen_text} warten schon.
+MELDUNG: Morgen. Ich war schon einmal durch alle Decks. Nichts, was nicht
+         bis nach dem Frühstück warten kann.

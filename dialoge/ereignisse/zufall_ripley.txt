@@ -1,0 +1,14 @@
+# Ripley meldet sich zwischendurch.
+TITEL: Ripley zwischendurch
+AN: ripley
+AUSLOESER: zufall
+GEWICHT: 2
+CHANCE: 70
+
+MELDUNG: Ich bin unten in der Werkstatt. Wenn irgendwo was piept, das nicht
+         piepen soll, ruf mich.
+MELDUNG: Hast du gegessen? Nein, im Ernst. Hast du?
+MELDUNG: Die Hydraulik an Schleuse 3 klemmt wieder. Ich mach das. Schreib es
+         trotzdem auf.
+MELDUNG: Manchmal frag ich mich, wer eigentlich die Bordanlage wartet. Und dann
+         will ich es lieber nicht wissen.

@@ -1,0 +1,21 @@
+# Start der Geschichte: Newt bietet nach einem Tippfehler Hilfe an.
+TITEL: Newt will einen Spickzettel schreiben
+AN: newt
+AUSLOESER: falsche_eingabe
+BEDINGUNG: nicht merker spickzettel_laeuft
+BEDINGUNG: nicht merker spickzettel_fertig
+EINMAL: tag
+CHANCE: 60
+GEWICHT: 6
+
+FRAGE: Soll ich dir die Befehle aufschreiben? Ich hab schöne Schrift. Sagt
+       Ripley.
+FRAGE: Du vertippst dich ganz schön oft. Soll ich dir einen Spickzettel
+       machen? So einen wie in der Schule. Ich war nie in der Schule.
+JA: Okay! Ich brauch aber eine Liste. Ich frag die Bordanlage. Die weiß
+    alles.
+NEIN: Okay. Dann eben nicht. Ich hätte auch Sterne drangemalt.
+
+SETZE_JA: spickzettel_laeuft
+SPAETER_JA: spickzettel_02 nach 3
+ZAEHLE_JA: vertrauen_newt +1

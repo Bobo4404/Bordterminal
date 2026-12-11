@@ -1,0 +1,12 @@
+# Newt hat in den Zetteln etwas gefunden. Wird von notiz_weg_newt ausgeloest.
+TITEL: Newt findet einen fremden Zettel
+AN: newt
+
+FRAGE: Ich hab deine alten Zettel sortiert. Einer ist nicht von dir. Andere
+       Schrift, ganz klein. Willst du wissen, was draufsteht?
+JA: Da steht: Nicht Ash fragen. Mehr nicht. Ich leg ihn zurück in die Dose.
+NEIN: Okay. Ich heb ihn trotzdem auf. Falls du es dir anders überlegst,
+      frag mich nach dem Zettel.
+
+SETZE_JA: fremder_zettel
+SETZE_NEIN: zettel_ungelesen

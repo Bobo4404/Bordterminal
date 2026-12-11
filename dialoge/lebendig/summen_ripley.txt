@@ -1,0 +1,18 @@
+# Zweite Szene: Ripley kommt von selbst auf das Summen zu sprechen.
+TITEL: Ripley und das Summen
+AN: ripley
+AUSLOESER: zufall, start, tageszeit_wechsel
+CHANCE: 50
+EINMAL: tag
+BEDINGUNG: merker summen_gehoert
+BEDINGUNG: nicht merker summen_geprueft
+
+FRAGE: Newt hat es dir also auch erzählt. Ich höre es seit zwei Tagen. Soll
+       ich die Verkleidung an Schacht C abnehmen und nachsehen?
+JA: Gut. Ich nehme den großen Schraubendreher und eine Lampe mit. Ich melde
+    mich.
+NEIN: Dann lassen wir sie zu. Aber ich lege mein Werkzeug schon mal daneben.
+
+SETZE_JA: ripley_im_schacht
+ZAEHLE_JA: vertrauen_ripley +1
+SPAETER_JA: summen_fund nach 5

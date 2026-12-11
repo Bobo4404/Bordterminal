@@ -1,0 +1,14 @@
+# Mitten in der Nacht wird noch gearbeitet.
+TITEL: Newt in der Nachtschicht
+AN: newt
+AUSLOESER: tageszeit_wechsel, zufall
+BEDINGUNG: nacht
+EINMAL: tag
+GEWICHT: 3
+
+MELDUNG: Du bist ja immer noch wach. Ich auch. Die Lüftung macht wieder so
+         Geräusche.
+MELDUNG: Pssst. Ripley denkt, wir schlafen beide. Ich verrate nichts, wenn du
+         nichts verrätst.
+MELDUNG: Weißt du, warum das Licht im Gang nachts blau ist? Damit man die
+         Schatten besser sieht, sagt Ash. Danke, Ash.

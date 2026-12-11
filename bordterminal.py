@@ -197,13 +197,18 @@ ROT = "\033[38;5;203m"   # #ff5f5f, warmes Alarmrot, nicht das grelle Rot
 # ignoriert den Code stillschweigend, dann bleibt der Text nur gedimmt stehen.
 STRICH = "\033[9m"
 HELL = DUNKEL = ZAHL = AKZENT = BG = RESET = ""
+# Rasterung: jede zweite Zeile bekommt einen etwas helleren Hintergrund.
+# Abdunkeln (\033[2m) kennt die alte Eingabeaufforderung nicht, 256 Farben schon.
+RASTER = ""
 AKTIVES_THEMA = ""
 
 
 def setze_thema(name: str) -> None:
-    global HELL, DUNKEL, ZAHL, AKZENT, BG, RESET, AKTIVES_THEMA
+    global HELL, DUNKEL, ZAHL, AKZENT, BG, RESET, RASTER, AKTIVES_THEMA
     HELL, DUNKEL, ZAHL, AKZENT, BG = THEMEN[name]
     RESET = "\033[0m" + BG  # Reset behält den Hintergrund bei
+    # Zwei Stufen über dem Grund: 232 -> 234, Schwarz (16) -> 233
+    RASTER = "\033[48;5;234m" if "48;5;232m" in BG else "\033[48;5;233m"
     AKTIVES_THEMA = name
 
 
@@ -1361,7 +1366,7 @@ def spaltenfuss() -> None:
 def kartenzeile(k: "Karte", spalte: str, heute: str, index: int) -> None:
     """Eine Karte in festen Spalten: ID, Besatzung, Titel, Priorität, Termin."""
     ueberfaellig = bool(k.faelligkeit) and k.faelligkeit < heute and spalte != "Erledigt"
-    scanline = "\033[2m" if index % 2 else ""
+    scanline = raster(index)
 
     id_feld = f"#{k.id}".ljust(5)
     crew_roh = f"[{CREW[k.crew][0]}]" if k.crew in CREW else ""
@@ -1401,7 +1406,7 @@ def kartenzeile(k: "Karte", spalte: str, heute: str, index: int) -> None:
              f"{crew_farbe}{crew_feld}{RESET}{scanline}"
              f"{titel_farbe}{titel_text}{RESET}{scanline}{titel_fuellung}"
              f"{prio_farbe}{prio_feld}{RESET}{scanline}"
-             f"{termin_farbe}{termin}{RESET}\n")
+             f"{termin_farbe}{termin}{RESET}{scanline}\033[K{RESET}\n")
     if k.beschreibung:
         schreibe(f"{DUNKEL}{LAMPE}      {kuerzen(k.beschreibung, 66)}{RESET}\n")
 
@@ -3397,9 +3402,10 @@ def notizen_anzeigen(block: Notizblock, suche: str = "") -> None:
         return
     for i, n in enumerate(treffer):
         nadel = f"{AKZENT}*{RESET}" if n.angepinnt else " "
-        scanline = "\033[2m" if i % 2 else ""
-        schreibe(f"{scanline}{nadel}{ZAHL} #{n.id:<3}{RESET}{scanline} "
-                 f"{n.crew_kennung()}{scanline} {HELL}{n.text}{RESET}\n")
+        scanline = raster(i)
+        schreibe(f"{scanline}{nadel}{scanline}{ZAHL} #{n.id:<3}{RESET}{scanline} "
+                 f"{n.crew_kennung()}{scanline} {HELL}{n.text}{RESET}"
+                 f"{scanline}\033[K{RESET}\n")
         schreibe(f"{DUNKEL}       notiert am {n.angelegt_am}{RESET}\n")
     schreibe("\n")
 
@@ -3724,8 +3730,9 @@ def panel(titel: str, untertitel: str, zeilen: list, rahmenfarbe: str,
         # Hintergrundfarbe quer ueber die Leerstellen bis zum Feldrand.
         fuellung = " " * (innen - 1 - len(sichtbar))
         punkt = f"{rahmenfarbe}{LAMPE}{RESET}" if text.strip() else " "
-        scanline = "\033[2m" if i % 2 else ""   # dieselbe Rasterung wie im Logbuch
-        fertig.append(f"{punkt}{scanline} {farbe}{sichtbar}{RESET}{fuellung} ")
+        scanline = raster(i)   # dieselbe Rasterung wie im Logbuch
+        fertig.append(f"{punkt}{scanline} {farbe}{sichtbar}{RESET}"
+                      f"{scanline}{fuellung} {RESET}")
     fertig.append(f"{rahmenfarbe}{WAAG * breite}{RESET}")
     return fertig
 
@@ -4411,9 +4418,9 @@ def personalakte(schluessel: str) -> None:
 # Wie oft sich die Zentrale ungefragt meldet. Bewusst zurueckhaltend:
 # eine Durchsage, die jeden zweiten Befehl kommt, liest nach drei Minuten
 # niemand mehr.
-DURCHSAGE_CHANCE = 0.12
-DURCHSAGE_PAUSE = 150.0       # Sekunden Mindestabstand
-DURCHSAGE_BEFEHLE = 5         # und mindestens so viele Befehle dazwischen
+DURCHSAGE_CHANCE = 0.30      # lebhaft; ruhiger war 0.12
+DURCHSAGE_PAUSE = 60.0        # Sekunden Mindestabstand (ruhiger: 150)
+DURCHSAGE_BEFEHLE = 3         # und mindestens so viele Befehle dazwischen (ruhiger: 5)
 
 
 def wy_aktiv() -> bool:
@@ -4556,7 +4563,7 @@ DIALOG_THEMEN = {
 DIALOG_SCHLUESSEL = ({"KANAL", "BEDINGUNG", "GEWICHT", "FRAGE", "JA", "NEIN",
                       "MELDUNG", "FOLGE", "TITEL", "PARTNER", "KUERZEL",
                       "SONST", "WEITER", "WEITER_JA", "WEITER_NEIN",
-                      "AN", "STICHWORT"}
+                      "AN", "STICHWORT", "AUSLOESER", "CHANCE", "EINMAL"}
                      | {f"{w}{e}" for w in ("SETZE", "LOESCHE", "ZAEHLE", "SPAETER")
                         for e in ("", "_JA", "_NEIN")}
                      | set(DIALOG_THEMEN))
@@ -4564,9 +4571,66 @@ DIALOG_KANAELE = {"wy", "muthur"}
 DIALOG_FOLGEN = {"", "scan", "sitrep", "map", "radar", "home", "fin", "bh"}
 DIALOG_BEDINGUNGEN = {
     "immer", "offen", "nichts_offen", "ueberfaellig", "kontamination",
-    "kein_scan", "erledigt_heute", "morgen", "mittag", "abend", "nacht",
-    "wochenende", "werktag",
+    "kein_scan", "erledigt_heute", "morgen", "mittag", "nachmittag", "abend",
+    "nacht", "wochenende", "werktag", "bericht_offen", "erster_start_heute",
 }
+# Zahlen fuer Bedingungen wie  BEDINGUNG: stunde >= 22  oder  minuten > 90
+DIALOG_WERTE = {
+    "stunde": "die aktuelle Stunde, 0 bis 23",
+    "minuten": "wie lange das Terminal schon laeuft",
+    "befehle": "Befehle in dieser Sitzung",
+    "fehler": "Fehleingaben hintereinander",
+    "serie": "in dieser Sitzung erledigte Eintraege",
+    "offen": "offene Eintraege im Logbuch",
+    "ueberfaellig": "ueberfaellige Eintraege",
+    "erledigt": "heute erledigte Eintraege",
+}
+DIALOG_EINMAL = {"tag", "sitzung", "immer"}
+# Ereignisse, auf die ein Dialog mit AUSLOESER: reagieren kann. Er kommt dann
+# nicht zufaellig, sondern genau in dem Moment, in dem das passiert.
+DIALOG_AUSLOESER = {
+    "start": "nach dem Hochfahren",
+    "notiz_neu": "eine Notiz wurde angelegt",
+    "notiz_geloescht": "eine Notiz wurde geloescht",
+    "eintrag_neu": "ein Eintrag wurde angelegt",
+    "eintrag_erledigt": "ein Eintrag ging nach ERLEDIGT",
+    "eintrag_geloescht": "ein Eintrag wurde geloescht",
+    "alles_erledigt": "der letzte offene Eintrag wurde erledigt",
+    "rueckgaengig": "u hat eine Aktion zurueckgenommen",
+    "wiederholt": "dieselbe Ansprache (@r hallo) zum wiederholten Mal",
+    # Logbuch
+    "eintrag_verschoben": "ein Eintrag wurde verschoben (nicht nach ERLEDIGT)",
+    "ausgebucht": "erledigte Jobs wurden ausgebucht",
+    "logbuch_gewechselt": "ein anderes Logbuch wurde geoeffnet",
+    "export": "das Logbuch wurde exportiert",
+    # Notizen und Kalender
+    "notiz_angepinnt": "eine Notiz wurde angepinnt oder losgeloest",
+    "termin_neu": "ein Termin wurde eingetragen",
+    "termin_geloescht": "ein Termin wurde geloescht",
+    "regel_neu": "ein wiederkehrender Termin wurde angelegt",
+    "regel_geloescht": "ein wiederkehrender Termin wurde geloescht",
+    "regel_pausiert": "ein wiederkehrender Termin wurde pausiert",
+    # Finanzen und Einkauf
+    "ausgabe": "eine Ausgabe wurde gebucht",
+    "einnahme": "eine Einnahme wurde gebucht",
+    "fixkosten": "feste Kosten oder festes Einkommen wurden angelegt",
+    "posten_geloescht": "ein Finanzposten wurde geloescht",
+    "einkauf_neu": "etwas kam auf die Einkaufsliste",
+    "einkauf_abgehakt": "etwas auf der Einkaufsliste wurde abgehakt",
+    "einkauf_geloescht": "etwas wurde von der Einkaufsliste genommen",
+    "einkauf_geleert": "die abgehakten Posten wurden entfernt",
+    # Bedienung
+    "thema_gewechselt": "das Farbschema wurde gewechselt",
+    "falsche_eingabe": "ein Befehl, den es nicht gibt",
+    "fehler": "ein Befehl ging schief (falsche ID, fehlende Angabe ...)",
+    "befehl_wiederholt": "genau dieselbe Eingabe zweimal hintereinander",
+    # Zeit und Sitzung
+    "tageszeit_wechsel": "waehrend der Sitzung beginnt eine neue Tageszeit",
+    "sitzung_lang": "das Terminal laeuft schon lange (alle 45 Minuten)",
+    "zufall": "kommt zufaellig zwischendurch, wie eine Durchsage",
+    # Dazu jeder Befehl einzeln:  AUSLOESER: befehl scan
+}
+SITZUNG_LANG_MINUTEN = 45
 
 
 # Vorlagen fuer die Gespraechspartner. Fehlt eine Datei in dialoge/,
@@ -5051,11 +5115,12 @@ SONST: Du weisst, was du meinst. Ich leider nicht.
 # ---------------------------------------------------------------------------
 
 STORY_DATEI = DATEN_ORDNER / "story.json"
-STORY = {"merker": {}, "zaehler": {}, "wartend": []}
+STORY = {"merker": {}, "zaehler": {}, "wartend": [], "gezeigt": {}}
 
 
 def story_laden() -> dict:
     STORY["merker"], STORY["zaehler"], STORY["wartend"] = {}, {}, []
+    STORY["gezeigt"] = {}
     if not STORY_DATEI.exists():
         return STORY
     try:
@@ -5078,7 +5143,31 @@ def story_laden() -> dict:
                                              "in": max(0, int(e.get("in", 1)))})
                 except (TypeError, ValueError):
                     pass
+    if isinstance(daten.get("gezeigt"), dict):      # fuer EINMAL: tag / immer
+        STORY["gezeigt"] = {str(k): str(v) for k, v in daten["gezeigt"].items()}
     return STORY
+
+
+def dialog_gesperrt(eintrag: dict) -> bool:
+    """EINMAL: tag / sitzung / immer - war die Datei schon dran?"""
+    art = eintrag.get("einmal", "")
+    if not art:
+        return False
+    name = eintrag["name"].lower()
+    if art == "sitzung":
+        return name in SITZUNG.setdefault("gezeigt", set())
+    zuletzt = STORY["gezeigt"].get(name, "")
+    if art == "immer":
+        return bool(zuletzt)
+    return zuletzt == date.today().isoformat()
+
+
+def dialog_gezeigt(eintrag: dict) -> None:
+    name = eintrag["name"].lower()
+    SITZUNG.setdefault("gezeigt", set()).add(name)
+    if eintrag.get("einmal") in ("tag", "immer"):
+        STORY["gezeigt"][name] = date.today().isoformat()
+        story_speichern()
 
 
 def story_speichern() -> None:
@@ -5192,10 +5281,48 @@ def bedingung_pruefen(wert: str) -> str:
         except ValueError:
             return f"'{teile[3]}' ist keine Zahl"
         return ""
+    if teile[0] in DIALOG_WERTE and len(teile) > 1:
+        if len(teile) != 3 or teile[1] not in (">=", "<=", ">", "<", "=", "=="):
+            return f"so geht es: BEDINGUNG: {teile[0]} >= <zahl>"
+        try:
+            int(teile[2])
+        except ValueError:
+            return f"'{teile[2]}' ist keine Zahl"
+        return ""
     if " ".join(teile) in DIALOG_BEDINGUNGEN:
         return ""
     return (f"BEDINGUNG '{wert.strip()}' gibt es nicht. Erlaubt: merker <name>, "
-            "zaehler <name> >= <zahl>, " + ", ".join(sorted(DIALOG_BEDINGUNGEN)))
+            "zaehler <name> >= <zahl>, "
+            + ", ".join(f"{w} >= <zahl>" for w in sorted(DIALOG_WERTE)) + ", "
+            + ", ".join(sorted(DIALOG_BEDINGUNGEN)))
+
+
+def _vergleich(wert: int, zeichen: str, ziel: int) -> bool:
+    return {">=": wert >= ziel, "<=": wert <= ziel, ">": wert > ziel,
+            "<": wert < ziel, "=": wert == ziel, "==": wert == ziel}.get(zeichen, True)
+
+
+def lage_wert(name: str, board: "Board") -> int:
+    """Die Zahl hinter  BEDINGUNG: stunde >= 22  und Verwandten."""
+    if name == "stunde":
+        return datetime.now().hour
+    if name == "minuten":
+        return int((time.monotonic() - SITZUNG.get("beginn", time.monotonic())) // 60)
+    if name == "befehle":
+        return SITZUNG.get("befehle_gesamt", 0)
+    if name == "fehler":
+        return SITZUNG.get("fehler_folge", 0)
+    if name == "serie":
+        return SITZUNG.get("erledigt_sitzung", 0)
+    heute = date.today().isoformat()
+    offen = board.offen()
+    if name == "offen":
+        return len(offen)
+    if name == "ueberfaellig":
+        return sum(1 for k in offen if k.faelligkeit and k.faelligkeit < heute)
+    if name == "erledigt":
+        return heute_erledigt(board)
+    return 0
 
 
 def dialog_dateien() -> list:
@@ -5238,6 +5365,9 @@ def dialog_datei_finden(name: str):
         gesucht = gesucht[:-4]
     if not gesucht:
         return None
+    namen = _DIALOG_PUFFER["namen"]          # waehrend dialoge_laden(): schnell
+    if namen is not None:
+        return namen.get(gesucht)
     for pfad in dialog_dateien():
         if pfad.stem.lower() == gesucht:
             return pfad
@@ -5254,13 +5384,15 @@ def dialog_lesen(pfad) -> dict:
                 "titel": "", "kanal": "", "bedingung": "", "gewicht": 0,
                 "text": [], "ja": [], "nein": [], "meldung": [], "folge": "",
                 "fehler": [], "partner": "", "kuerzel": "", "themen": {},
-                "sonst": [], "an": "", "stichwort": [], "bedingungen": []}
+                "sonst": [], "an": "", "stichwort": [], "bedingungen": [],
+                "ausloeser": [], "chance": 100, "einmal": ""}
     eintrag = {"name": pfad.stem, "datei": anzeige, "notiz": False, "titel": "",
                "kanal": "wy", "bedingung": "immer", "gewicht": 3,
                "text": [], "ja": [], "nein": [], "meldung": [],
                "folge": "", "fehler": [],
                "partner": "", "kuerzel": "", "themen": {}, "sonst": [],
-               "an": "", "stichwort": [], "bedingungen": []}
+               "an": "", "stichwort": [], "bedingungen": [],
+               "ausloeser": [], "chance": 100, "einmal": ""}
     roh = None
     for kodierung in ("utf-8-sig", "cp1252", "cp850", "latin-1"):
         try:
@@ -5322,6 +5454,40 @@ def dialog_lesen(pfad) -> dict:
                 eintrag["folge"] = wert.lower()
         elif schluessel == "TITEL":
             eintrag["titel"] = wert
+        elif schluessel == "AUSLOESER":
+            for teil in wert.replace(";", ",").split(","):
+                teil = teil.strip().lower()
+                if not teil:
+                    continue
+                teil = " ".join(teil.split())
+                if teil == "befehl" or teil.startswith("befehl "):
+                    befehl = teil[6:].strip()
+                    if befehl not in BEFEHLE:
+                        eintrag["fehler"].append(
+                            f"Zeile {nummer}: so geht es: AUSLOESER: befehl scan. "
+                            f"'{befehl or '?'}' ist kein Befehl. Mehrere mit Komma: "
+                            f"befehl scan, befehl map")
+                    else:
+                        eintrag["ausloeser"].append(f"befehl {befehl}")
+                elif teil not in DIALOG_AUSLOESER:
+                    eintrag["fehler"].append(
+                        f"Zeile {nummer}: AUSLOESER '{teil}' gibt es nicht. "
+                        f"Erlaubt: befehl <name>, " + ", ".join(sorted(DIALOG_AUSLOESER)))
+                else:
+                    eintrag["ausloeser"].append(teil)
+        elif schluessel == "EINMAL":
+            art = wert.strip().lower().replace("pro ", "").replace("je ", "")
+            if art not in DIALOG_EINMAL:
+                eintrag["fehler"].append(f"Zeile {nummer}: EINMAL ist 'tag', "
+                                         f"'sitzung' oder 'immer'")
+            else:
+                eintrag["einmal"] = art
+        elif schluessel == "CHANCE":
+            try:
+                eintrag["chance"] = max(1, min(100, int(wert.rstrip("% "))))
+            except ValueError:
+                eintrag["fehler"].append(f"Zeile {nummer}: CHANCE braucht "
+                                         f"eine Zahl von 1 bis 100")
         elif schluessel in ("WEITER", "WEITER_JA", "WEITER_NEIN"):
             eintrag[schluessel.lower()] = wert.strip().lower()
         elif schluessel == "AN":
@@ -5432,9 +5598,40 @@ DIALOG_PLATZHALTER_PROBE = {
 }
 
 
+# Zwischenspeicher: Die Dialoge werden vor jeder Eingabe gebraucht. Neu gelesen
+# wird nur, wenn sich im Ordner dialoge/ eine Datei geaendert hat.
+_DIALOG_PUFFER = {"signatur": None, "liste": [], "namen": None}
+
+
+def _dialog_signatur() -> tuple:
+    """Name, Aenderungszeit und Groesse aller .txt in dialoge/ - billig zu holen."""
+    teile = []
+    for wurzel, _, dateien in os.walk(DIALOG_ORDNER):
+        for name in dateien:
+            if name.lower().endswith(".txt"):
+                try:
+                    st = os.stat(os.path.join(wurzel, name))
+                except OSError:
+                    continue
+                teile.append((wurzel, name, st.st_mtime_ns, st.st_size))
+    return tuple(sorted(teile))
+
+
 def dialoge_laden() -> list:
     """Alle Dialogdateien, auch die fehlerhaften (die melden sich in 'dialog')."""
-    return [dialog_lesen(d) for d in dialog_dateien()]
+    signatur = _dialog_signatur()
+    if signatur != _DIALOG_PUFFER["signatur"]:
+        dateien = dialog_dateien()
+        namen = {}
+        for pfad in dateien:                 # erster Treffer gewinnt, wie bisher
+            namen.setdefault(pfad.stem.lower(), pfad)
+        _DIALOG_PUFFER["namen"] = namen
+        try:
+            liste = [dialog_lesen(d) for d in dateien]
+        finally:
+            _DIALOG_PUFFER["namen"] = None
+        _DIALOG_PUFFER.update(signatur=signatur, liste=liste)
+    return [dict(d) for d in _DIALOG_PUFFER["liste"]]
 
 
 def dialog_werte(board: Board, board_name: str = "standard") -> dict:
@@ -5463,6 +5660,8 @@ def dialog_werte(board: Board, board_name: str = "standard") -> dict:
 
 def dialog_passt(eintrag: dict, board: Board) -> bool:
     """Alle BEDINGUNG-Zeilen muessen zutreffen."""
+    if dialog_gesperrt(eintrag):
+        return False
     bedingungen = eintrag.get("bedingungen") or [eintrag.get("bedingung", "immer")]
     return all(einzelbedingung(b, board) for b in bedingungen)
 
@@ -5484,6 +5683,12 @@ def einzelbedingung(b: str, board: Board) -> bool:
         ergebnis = {">=": wert >= ziel, "<=": wert <= ziel, ">": wert > ziel,
                     "<": wert < ziel, "=": wert == ziel,
                     "==": wert == ziel}.get(zeichen, True)
+        return not ergebnis if verneint else ergebnis
+    if teile[0] in DIALOG_WERTE and len(teile) == 3:
+        try:
+            ergebnis = _vergleich(lage_wert(teile[0], board), teile[1], int(teile[2]))
+        except ValueError:
+            ergebnis = True
         return not ergebnis if verneint else ergebnis
     ergebnis = _lage_bedingung(" ".join(teile), board)
     return not ergebnis if verneint else ergebnis
@@ -5509,7 +5714,9 @@ def _lage_bedingung(b: str, board: Board) -> bool:
         return heute_erledigt(board) > 0
     if b == "bericht_offen":
         return bericht_faellige_woche() is not None
-    if b in ("morgen", "mittag", "abend", "nacht"):
+    if b == "erster_start_heute":
+        return bool(SITZUNG.get("erster_start_heute"))
+    if b in ("morgen", "mittag", "nachmittag", "abend", "nacht"):
         return tageszeit() == b
     if b == "wochenende":
         return heute.weekday() >= 5
@@ -5578,6 +5785,16 @@ def ansprechen(roh: str, board: Board, board_name: str) -> bool:
         story_dialog_starten(gefunden, board, board_name)
         return True
 
+    # Dieselbe Ansprache noch einmal? Dann darf die Person darauf eingehen.
+    gesagt = (kanal, rest.strip().lower())
+    if SITZUNG.get("ansprache") == gesagt:
+        SITZUNG["ansprache_mal"] = SITZUNG.get("ansprache_mal", 1) + 1
+    else:
+        SITZUNG["ansprache"], SITZUNG["ansprache_mal"] = gesagt, 1
+    if SITZUNG["ansprache_mal"] >= 2 and ereignis_spielen("wiederholt", board,
+                                                  board_name, an=kanal):
+        return True
+
     thema = thema_erkennen(rest)
     vorrat = partner["themen"].get(thema) if thema else None
     if not vorrat:
@@ -5612,6 +5829,7 @@ def story_dialog_starten(eintrag: dict, board: Board, board_name: str) -> None:
     """Spielt einen Geschichtsdialog: Frage oder Meldung, dann die Wirkung."""
     werte = dialog_werte(board, board_name)
     kanal = eintrag["kanal"] or eintrag["an"] or "muthur"
+    dialog_gezeigt(eintrag)
     if eintrag["text"]:
         durchsage(fuellen(random.choice(eintrag["text"]), board, **werte), kanal)
         frage_stellen(eintrag)
@@ -5620,6 +5838,78 @@ def story_dialog_starten(eintrag: dict, board: Board, board_name: str) -> None:
     else:
         durchsage(fuellen(random.choice(eintrag["meldung"]), board, **werte), kanal)
         story_wirkung(eintrag)
+
+
+def ereignis(name: str, board: Board = None, board_name: str = "standard") -> bool:
+    """Etwas ist passiert. Wird vorgemerkt und vor der naechsten Eingabe
+    abgearbeitet, also erst, wenn der Befehl seine Ausgabe fertig hat.
+
+    So redet niemand mitten in eine Tabelle hinein, und pro Eingabe kommt
+    hoechstens ein Dialog. Gibt immer False zurueck (es wurde noch nichts
+    gesagt)."""
+    schlange = SITZUNG.setdefault("ereignisse", [])
+    if name not in schlange:
+        schlange.append(name)
+    return False
+
+
+def ereignis_spielen(name: str, board: Board, board_name: str = "standard",
+                     an: str = "") -> bool:
+    """Spielt sofort einen Dialog, der auf dieses Ereignis wartet.
+
+    Gesucht werden Dateien mit 'AUSLOESER: <name>', deren Bedingungen
+    passen. Jede wuerfelt zuerst ihre CHANCE, unter den uebrigen entscheidet
+    das GEWICHT. an beschraenkt auf Szenen einer Person.
+    True heisst: es wurde etwas gesagt.
+    """
+    if frage_offen():
+        return False          # eine laufende Rueckfrage nicht ueberfahren
+    passend = []
+    for d in dialoge_laden():
+        if d.get("notiz") or d["fehler"] or d["partner"]:
+            continue
+        if name not in d.get("ausloeser", []):
+            continue
+        if an and d["an"] != an:
+            continue
+        if not dialog_passt(d, board):
+            continue
+        if random.randint(1, 100) > d.get("chance", 100):
+            continue
+        passend.append(d)
+    if not passend:
+        return False
+    gewaehlt = random.choices(passend, weights=[d["gewicht"] for d in passend])[0]
+    schreibe("\n")
+    story_dialog_starten(gewaehlt, board, board_name)
+    return True
+
+
+def ereignisse_abarbeiten(board: Board, board_name: str) -> bool:
+    """Vor jeder Eingabe: Zeit und Sitzung pruefen, dann die vorgemerkten
+    Ereignisse der Reihe nach anbieten, bis eines einen Dialog ausloest.
+    Die allgemeinen 'befehl ...' kommen zuletzt dran, die genauen zuerst."""
+    jetzt = time.monotonic()
+    zeit = tageszeit()
+    if SITZUNG.get("tageszeit") and SITZUNG["tageszeit"] != zeit:
+        ereignis("tageszeit_wechsel")
+    SITZUNG["tageszeit"] = zeit
+    minuten = (jetzt - SITZUNG.get("beginn", jetzt)) / 60
+    stufe = int(minuten // SITZUNG_LANG_MINUTEN)
+    if stufe > SITZUNG.get("lang_stufe", 0):
+        SITZUNG["lang_stufe"] = stufe
+        ereignis("sitzung_lang")
+
+    schlange = SITZUNG.get("ereignisse", [])
+    SITZUNG["ereignisse"] = []
+    if frage_offen():
+        return False
+    reihenfolge = ([e for e in schlange if not e.startswith("befehl ")]
+                   + [e for e in schlange if e.startswith("befehl ")])
+    for name in reihenfolge:
+        if ereignis_spielen(name, board, board_name):
+            return True
+    return False
 
 
 def story_zuruecksetzen(name: str = "") -> None:
@@ -5842,6 +6132,11 @@ def dialog_befehl(board: Board, board_name: str, arg: str) -> None:
             themen = ", ".join(t.lower() for t in sorted(d["themen"]))
             zeile = (f"{d['name']:<16}@{d['kuerzel']:<6}"
                      f"Partner  {len(d['themen'])} Themen: {themen}")
+        elif d.get("ausloeser"):
+            wer = f"an {d['an']}" if d["an"] else d["kanal"]
+            anteil = "" if d["chance"] >= 100 else f"  {d['chance']}%"
+            zeile = (f"{d['name']:<16}{wer:<12}"
+                     f"Ausloeser: {', '.join(d['ausloeser'])}{anteil}")
         elif d["an"]:
             woher = (f"Stichwort: {', '.join(d['stichwort'])}" if d["stichwort"]
                      else "wird von einer anderen Szene ausgeloest")
@@ -5879,7 +6174,7 @@ def dialog_nachladen(name: str):
     """Holt einen Dialog aus dialoge/ fuer eine Anschlussfrage."""
     for d in dialoge_laden():
         if (d["name"].lower() == str(name).lower() and not d.get("notiz")
-                and not d["fehler"] and d["text"]):
+                and not d["fehler"] and (d["text"] or d["meldung"])):
             return d
     return None
 
@@ -5956,8 +6251,15 @@ def frage_beantworten(antwort: str, board: Board) -> str:
     schreibe("\n")
     # Eine Anschlussfrage haelt das Gespraech am Laufen
     weiter = eintrag.get(f"weiter_{antwort}") or eintrag.get("weiter")
-    if weiter and random.random() < WEITER_CHANCE:
-        naechste = weiter if isinstance(weiter, dict) else dialog_nachladen(weiter)
+    if weiter and not isinstance(weiter, dict):
+        # Eine Geschichte aus dialoge/ geht immer weiter, auch mit MELDUNG
+        naechste = dialog_nachladen(weiter)
+        if naechste:
+            story_dialog_starten(naechste, board, SITZUNG.get("board_name", "standard"))
+            if naechste["text"]:
+                return ""
+    elif weiter and random.random() < WEITER_CHANCE:
+        naechste = weiter
         if naechste:
             durchsage(fuellen(random.choice(naechste["text"]), board),
                       naechste["kanal"])
@@ -6035,9 +6337,14 @@ def durchsage_waehlen(board: Board, kalender: "Kalender" = None) -> dict:
         kandidaten.append((1, "vertrauen", "", {}))
 
     # Eigene Dialoge aus dialoge/, sofern die Bedingung passt
+    # Mit 'AUSLOESER: zufall' darf auch die Besatzung zwischendurch auftauchen
     for eigen in dialoge_laden():
-        if (eigen.get("notiz") or eigen["partner"] or eigen["an"]
-                or eigen["fehler"] or not dialog_passt(eigen, board)):
+        zufall = "zufall" in eigen.get("ausloeser", [])
+        if (eigen.get("notiz") or eigen["partner"] or eigen["fehler"]
+                or ((eigen["an"] or eigen.get("ausloeser")) and not zufall)
+                or not dialog_passt(eigen, board)):
+            continue
+        if zufall and random.randint(1, 100) > eigen.get("chance", 100):
             continue
         kandidaten.append((eigen["gewicht"], "eigen", "", {"dialog": eigen}))
 
@@ -6067,9 +6374,12 @@ def durchsage(text: str, kanal: str = "wy") -> None:
         unterabschnitt("Eingehende Uebertragung",
                        f"W-Y CORP   {datetime.now():%H:%M}")
         klang("bericht", (770, 80))
-    else:
+    elif kanal == "muthur":
         unterabschnitt("Meldung der Bordanlage",
                        f"MU/TH/UR   {datetime.now():%H:%M}")
+    else:                       # jemand aus der Besatzung meldet sich selbst
+        unterabschnitt("Bordfunk",
+                       f"{kanal_teile(kanal)[0].strip()}   {datetime.now():%H:%M}")
     funkspruch(text, kanal, leise=(kanal == "muthur"))
     schreibe("\n")
 
@@ -6091,17 +6401,9 @@ def durchsage_pruefen(board: Board, kalender: "Kalender" = None) -> None:
     gewaehlt = durchsage_waehlen(board, kalender)
     art, text, werte = gewaehlt["art"], gewaehlt["text"], gewaehlt["werte"]
     if art == "eigen":
-        eigen = werte.pop("dialog")
-        werte = dialog_werte(board)
-        if eigen["text"]:
-            durchsage(fuellen(random.choice(eigen["text"]), board, **werte),
-                      eigen["kanal"])
-            frage_stellen(eigen)
-            OFFENE_FRAGE["werte"] = werte
-            schreibe(f"{DUNKEL} Antworte mit 'ja' oder 'nein'.{RESET}\n\n")
-        else:
-            durchsage(fuellen(random.choice(eigen["meldung"]), board, **werte),
-                      eigen["kanal"])
+        # Wie jede Szene: Frage oder Meldung, und SETZE/ZAEHLE/EINMAL wirken
+        story_dialog_starten(werte.pop("dialog"), board,
+                             SITZUNG.get("board_name", "standard"))
         return
     eintrag = FRAGEN.get(art)
     # Manche Arten gibt es nur als Rueckfrage, bei den anderen wird gewuerfelt
@@ -6133,6 +6435,11 @@ def wy_memo() -> None:
 
 def crt_aktiv() -> bool:
     return bool(SYSTEM.get("crt", True))
+
+
+def raster(zeile: int) -> str:
+    """Hintergrund für die Rasterung, nur jede zweite Zeile."""
+    return RASTER if zeile % 2 and crt_aktiv() else ""
 
 
 # ---------------------------------------------------------------------------
@@ -6273,14 +6580,17 @@ def schoner_schalten(arg: str) -> str:
 
 
 def flimmern(runden: int = 3) -> None:
-    """Dimmt den ganzen Bildschirm kurz und hellt ihn wieder auf."""
+    """Lässt den leeren Bildschirm kurz aufleuchten. Löscht ihn dabei."""
     if not crt_aktiv():
         return
+    # Ein Farbcode allein ändert nichts, was schon dasteht. Das Löschen
+    # füllt die Fläche dagegen mit dem aktuellen Hintergrund, auch in cmd.
     for _ in range(runden):
-        schreibe("\033[2m")
+        schreibe("\033[48;5;238m\033[2J")
         time.sleep(0.05)
-        schreibe("\033[22m")
+        schreibe(f"{BG}\033[2J")
         time.sleep(0.07)
+    schreibe("\033[H")
 
 
 def scanline_durchlauf(hoehe: int = 18) -> None:
@@ -6288,7 +6598,7 @@ def scanline_durchlauf(hoehe: int = 18) -> None:
     if not crt_aktiv():
         return
     for i in range(hoehe):
-        schreibe(f"\033[{i + 1};1H\033[7m{' ' * BREITE}{RESET}")
+        schreibe(f"\033[{i + 1};1H{HELL}\033[7m{' ' * BREITE}{RESET}")
         time.sleep(0.012)
         schreibe(f"\033[{i + 1};1H{' ' * BREITE}")
     schreibe("\033[H")
@@ -7550,6 +7860,7 @@ def main() -> None:
 
     klangbibliothek_pruefen()
     entmagnetisieren()
+    scanline_durchlauf()
     klang("boot")
     boot(board_name)
     if umgezogen:
@@ -7562,20 +7873,29 @@ def main() -> None:
     # Die Besprechung liest Abwesenheit und Verspätung, darum vor dem Zählen
     lagebesprechung(board, notizen)
     bewusstsein_pruefen(board)
+    SITZUNG["erster_start_heute"] = (SYSTEM.get("letzter_start")
+                                     != date.today().isoformat())
     SYSTEM["starts"] = SYSTEM.get("starts", 0) + 1
     SYSTEM["letzter_start"] = date.today().isoformat()
     system_speichern()
     homescreen(board, notizen, kalender, board_name)
     freigabe_melden()
     schreibe(f"{DUNKEL} Tippe h für die Hilfe, s für die vollen Aufträge.{RESET}\n")
+    SITZUNG["beginn"] = time.monotonic()
+    ereignis("start", board, board_name)
     SITZUNG["letzte_durchsage"] = time.monotonic()   # nicht gleich zu Beginn
     while True:
         SITZUNG["board"] = board      # die Leerlaufmeldungen brauchen die Anrede
+        SITZUNG["board_name"] = board_name
         bewusstsein_melden(board)
         faellig = story_faellig()
         if faellig is not None:
+            SITZUNG["ereignisse"] = []         # die Geschichte geht vor
             story_dialog_starten(faellig, board, board_name)
-        durchsage_pruefen(board, kalender)
+        elif ereignisse_abarbeiten(board, board_name):
+            SITZUNG["letzte_durchsage"] = time.monotonic()   # nicht gleich noch eine
+        else:
+            durchsage_pruefen(board, kalender)
         # Ein rotes Ausrufezeichen im Prompt, solange eine Kontamination läuft
         warnung = "!" if lage_aktiv() else ""
         # Ab Stufe 2 steht ein Stern am Namen, ab Stufe 3 meldet es sich anders
@@ -7634,6 +7954,14 @@ def main() -> None:
         cmd = teile[0].lower() if teile else ""
         if cmd in BEFEHLE:
             bewusstsein_zoegern(board)
+            # Fuer Dialoge mit 'AUSLOESER: befehl <cmd>' und die Sitzungswerte
+            SITZUNG["befehle_gesamt"] = SITZUNG.get("befehle_gesamt", 0) + 1
+            SITZUNG["fehler_folge"] = 0
+            if roh.lower() == SITZUNG.get("letzte_eingabe") and cmd not in ("q",):
+                ereignis("befehl_wiederholt")
+            ereignis(f"befehl {cmd}")
+        if roh:
+            SITZUNG["letzte_eingabe"] = roh.lower()
         arg = teile[1].strip() if len(teile) > 1 else ""
         try:
             if cmd not in BEFEHLE and roh:
@@ -7743,6 +8071,7 @@ def main() -> None:
                 termin = termin_anlegen(kalender, arg)
                 undo_stapel.append(snapshot)
                 entschluesseln(f"TERMIN #{termin.id} AM {termin.datum} EINGETRAGEN")
+                ereignis("termin_neu")
                 klang("bestaetigt", (880, 60))
             elif cmd == "kl":
                 termin_id = int(arg) if arg.isdigit() else int(eingabe_mit_effekt("  TERMIN-ID: "))
@@ -7751,6 +8080,7 @@ def main() -> None:
                 kalender.termine.remove(termin)
                 undo_stapel.append(snapshot)
                 entschluesseln(f"TERMIN #{termin_id} GELOESCHT")
+                ereignis("termin_geloescht")
                 klang("loeschen", (440, 120))
             elif cmd == "r":
                 klang("ansicht")
@@ -7762,6 +8092,7 @@ def main() -> None:
                 undo_stapel.append(snapshot)
                 entschluesseln(f"REGEL R{regel.id} ANGELEGT: "
                                f"{regel.tage_text()} {regel.zeitangabe()}")
+                ereignis("regel_neu")
                 klang("bestaetigt", (880, 60))
             elif cmd == "rl":
                 regel_id = int(arg) if arg.isdigit() else int(eingabe_mit_effekt("  REGEL-ID: "))
@@ -7769,12 +8100,14 @@ def main() -> None:
                 kalender.regeln.remove(kalender.regel_finden(regel_id))
                 undo_stapel.append(snapshot)
                 entschluesseln(f"REGEL R{regel_id} GELOESCHT")
+                ereignis("regel_geloescht")
                 klang("loeschen", (440, 120))
             elif cmd == "rx":
                 snapshot = schnappschuss()
                 regel, von, bis = regel_ausnahme(kalender, arg)
                 undo_stapel.append(snapshot)
                 entschluesseln(f"R{regel.id} PAUSIERT VON {von} BIS {bis}")
+                ereignis("regel_pausiert")
                 klang("klick", (770, 60))
             elif cmd == "n":
                 if not arg:
@@ -7788,6 +8121,7 @@ def main() -> None:
                 entschluesseln(f"NOTIZ #{notiz.id} GESPEICHERT")
                 klang("bestaetigt", (880, 60))
                 freigabe_melden()
+                ereignis("notiz_neu", board, board_name)
             elif cmd == "nf":
                 klang("ansicht")
                 notizen_anzeigen(notizen, arg)
@@ -7802,6 +8136,7 @@ def main() -> None:
                 undo_stapel.append(snapshot)
                 entschluesseln(f"NOTIZ #{notiz_id} "
                                f"{'ANGEPINNT' if notiz.angepinnt else 'LOSGELOEST'}")
+                ereignis("notiz_angepinnt")
                 klang("klick", (770, 60))
             elif cmd == "nl":
                 notiz_id = int(arg) if arg.isdigit() else int(eingabe_mit_effekt("  NOTIZ-ID: "))
@@ -7810,6 +8145,7 @@ def main() -> None:
                 undo_stapel.append(snapshot)
                 entschluesseln(f"NOTIZ #{notiz_id} GELOESCHT")
                 klang("loeschen", (440, 120))
+                ereignis("notiz_geloescht", board, board_name)
             elif cmd == "a":
                 snapshot = schnappschuss()
                 if arg:
@@ -7824,6 +8160,7 @@ def main() -> None:
                 wer = f" - {CREW[crew][0]}" if crew in CREW else ""
                 entschluesseln(f"EINTRAG #{karte.id} IN {spalte.upper()} ANGELEGT{wer}")
                 klang("bestaetigt", (880, 60))
+                ereignis("eintrag_neu", board, board_name)
             elif cmd == "v":
                 vteile = arg.split()
                 if len(vteile) == 2:
@@ -7842,6 +8179,7 @@ def main() -> None:
                     rogue_melden(board, 2)
                 if ziel == "Erledigt":
                     SYSTEM["erledigt_gesamt"] = SYSTEM.get("erledigt_gesamt", 0) + 1
+                    SITZUNG["erledigt_sitzung"] = SITZUNG.get("erledigt_sitzung", 0) + 1
                     schreibe(f"{DUNKEL} "
                              f"{fuellen(random.choice(ERLEDIGT_MELDUNGEN), board, id=karten_id)}"
                              f"{RESET}\n")
@@ -7850,6 +8188,11 @@ def main() -> None:
                     klang("erfolg")
                     konfetti()
                     board.anzeigen()
+                    ereignis("alles_erledigt", board, board_name)
+                elif ziel == "Erledigt":
+                    ereignis("eintrag_erledigt", board, board_name)
+                else:
+                    ereignis("eintrag_verschoben")
             elif cmd == "l":
                 karten_id = int(arg) if arg.isdigit() else int(eingabe_mit_effekt("  EINTRAGS-ID: "))
                 snapshot = schnappschuss()
@@ -7863,12 +8206,15 @@ def main() -> None:
                     loeschungen = 0
                 elif ai_aktiv() and random.random() < 0.10:
                     rogue_melden(board, 2)
+                else:
+                    ereignis("eintrag_geloescht", board, board_name)
             elif cmd == "u":
                 if not undo_stapel:
                     raise ValueError("Nichts zum Rückgängig machen")
                 board, notizen, kalender = undo_stapel.pop()
                 klang("zurueck", (330, 120))
                 entschluesseln("LETZTE AKTION RÜCKGÄNGIG GEMACHT")
+                ereignis("rueckgaengig", board, board_name)
             elif cmd == "b":
                 if not arg:
                     klang("ansicht")
@@ -7884,11 +8230,13 @@ def main() -> None:
                 kalender = kalender_laden(board_name)
                 undo_stapel.clear()
                 entschluesseln(f"LOGBUCH '{board_name.upper()}' GEÖFFNET")
+                ereignis("logbuch_gewechselt")
                 board.anzeigen()
             elif cmd == "e":
                 klang("archiv")
                 pfad = exportieren(board, board_name)
                 entschluesseln(f"EXPORT GESPEICHERT: {pfad.name.upper()}")
+                ereignis("export")
             elif cmd == "t":
                 klang("umschalten")
                 namen = freigebene_themen()
@@ -7899,8 +8247,10 @@ def main() -> None:
                 setze_thema(naechstes)
                 schreibe(BG + "\033[2J\033[H")  # Bildschirm mit neuem Hintergrund neu zeichnen
                 flimmern()
+                scanline_durchlauf()
                 board.anzeigen()
                 entschluesseln(f"THEMA: {naechstes.upper()}")
+                ereignis("thema_gewechselt")
                 gesperrt = len(THEMEN) - len(namen)
                 if gesperrt:
                     schreibe(f"{DUNKEL} {gesperrt} weitere Schemata benötigen "
@@ -7948,6 +8298,7 @@ def main() -> None:
                 klang("bestaetigt", (880, 60))
                 entschluesseln(f"{wort} #{e.id}: {geld(e.betrag)} {WAEHRUNG} "
                                f"- {titel.upper()}")
+                ereignis({"AUSGABE": "ausgabe", "EINNAHME": "einnahme"}.get(wort, "fixkosten"))
                 finanzen_speichern(finanzen)
                 continue
             elif cmd == "finl":
@@ -7957,6 +8308,7 @@ def main() -> None:
                 finanzen.posten.remove(e)
                 klang("loeschen", (440, 120))
                 entschluesseln(f"POSTEN #{posten_id} GELOESCHT")
+                ereignis("posten_geloescht")
                 finanzen_speichern(finanzen)
                 continue
             elif cmd == "ziel":
@@ -7973,6 +8325,7 @@ def main() -> None:
                 e = einkauf_anlegen(einkauf, arg)
                 klang("bestaetigt", (880, 60))
                 entschluesseln(f"AUF DER LISTE: {e.text.upper()}")
+                ereignis("einkauf_neu")
                 einkauf_speichern(einkauf)
                 continue
             elif cmd == "ekh":
@@ -7982,6 +8335,8 @@ def main() -> None:
                 e.erledigt = not e.erledigt
                 klang("klick", (770, 60))
                 entschluesseln(f"#{posten_id} {'ABGEHAKT' if e.erledigt else 'WIEDER OFFEN'}")
+                if e.erledigt:
+                    ereignis("einkauf_abgehakt")
                 einkauf_speichern(einkauf)
                 continue
             elif cmd == "ekl":
@@ -7990,6 +8345,7 @@ def main() -> None:
                 einkauf.posten.remove(einkauf.finden(posten_id))
                 klang("loeschen", (440, 120))
                 entschluesseln(f"POSTEN #{posten_id} VON DER LISTE")
+                ereignis("einkauf_geloescht")
                 einkauf_speichern(einkauf)
                 continue
             elif cmd == "ekx":
@@ -7999,6 +8355,7 @@ def main() -> None:
                 einkauf.posten = einkauf.offen()
                 klang("archiv", (770, 80))
                 entschluesseln(f"{len(weg)} ABGEHAKTE POSTEN ENTFERNT")
+                ereignis("einkauf_geleert")
                 einkauf_speichern(einkauf)
                 continue
             elif cmd in ("ausbuchen", "ab"):
@@ -8021,6 +8378,7 @@ def main() -> None:
                 undo_stapel.append(snapshot)
                 klang("archiv", (770, 80))
                 entschluesseln(f"{anzahl} JOBS AUSGEBUCHT")
+                ereignis("ausgebucht")
                 schreibe(f"{DUNKEL} Archiviert: {pfad.name}"
                          f"{f', {uebrig} verbleiben in Erledigt' if uebrig else ''}"
                          f"{RESET}\n")
@@ -8035,6 +8393,8 @@ def main() -> None:
                 break
             else:
                 fehleingaben += 1
+                SITZUNG["fehler_folge"] = SITZUNG.get("fehler_folge", 0) + 1
+                ereignis("falsche_eingabe")
                 klang("unbekannt", (220, 90))
                 entschluesseln("UNBEKANNTER BEFEHL. TIPPE H.")
                 if fehleingaben >= 5:
@@ -8049,6 +8409,10 @@ def main() -> None:
         except (ValueError, KeyError) as fehler:
             klang("fehler", (220, 200))
             entschluesseln(f"FEHLER: {str(fehler).upper()}")
+            SITZUNG["fehler_folge"] = SITZUNG.get("fehler_folge", 0) + 1
+            SITZUNG["ereignisse"] = [e for e in SITZUNG.get("ereignisse", [])
+                                     if e != f"befehl {cmd}"]
+            ereignis("fehler")
 
 
 if __name__ == "__main__":

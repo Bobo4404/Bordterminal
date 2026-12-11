@@ -1,0 +1,10 @@
+# Wiederkehrende Termine angelegt, geloescht oder pausiert.
+TITEL: Dienstplan geaendert
+KANAL: muthur
+AUSLOESER: regel_neu, regel_geloescht, regel_pausiert
+CHANCE: 40
+
+MELDUNG: Dienstplan aktualisiert. Die Besatzung wurde nicht informiert. Sie
+         wird es merken.
+MELDUNG: Wiederkehrende Abläufe geben dem Schiff Struktur. Und mir etwas zu
+         zählen.

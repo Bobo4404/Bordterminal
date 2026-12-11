@@ -1,0 +1,14 @@
+# Spontane Geschichte in zwei Teilen: ein Signal, das nicht sein kann.
+TITEL: Unbekanntes Signal
+KANAL: muthur
+BEDINGUNG: nicht merker signal_aufgezeichnet
+BEDINGUNG: nicht merker signal_ausgewertet
+GEWICHT: 2
+
+FRAGE: Auf Frequenz 7 liegt ein schwaches Signal an, {anrede}. Es steht in
+       keinem Verzeichnis. Soll ich es aufzeichnen?
+JA: Aufzeichnung läuft. Die Auswertung braucht etwas Zeit.
+NEIN: Verstanden. Das Signal wird ignoriert. Es sendet weiter.
+
+SETZE_JA: signal_aufgezeichnet
+SPAETER_JA: signal_02 nach 8

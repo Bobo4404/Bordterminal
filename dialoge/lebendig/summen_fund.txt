@@ -1,0 +1,13 @@
+# Dritte Szene: Ripley kommt zurueck. Wird von summen_ripley ausgeloest.
+TITEL: Ripley meldet sich aus Schacht C
+AN: ripley
+
+FRAGE: Ich bin wieder draußen. Hinter der Verkleidung hängt ein Sender. Nicht
+       von uns verbaut, aber mit Konzernlogo. Soll ich ihn abklemmen?
+JA: Erledigt. Es ist still. Mal sehen, wer sich zuerst beschwert.
+NEIN: Dann bleibt er dran. Ich habe ein Foto gemacht. Für später.
+
+LOESCHE: ripley_im_schacht
+SETZE: summen_geprueft
+SETZE_JA: sender_abgeklemmt
+SPAETER_JA: sender_wy nach 6

@@ -1,0 +1,10 @@
+# Farbschema gewechselt.
+TITEL: Newt mag die Farbe
+AN: newt
+AUSLOESER: thema_gewechselt
+CHANCE: 40
+
+MELDUNG: Ooh, die Farbe ist schön! Lass die so. Oder nimm die nächste. Die ist
+         auch schön.
+MELDUNG: Jetzt sieht es aus wie im Aquarium auf der Erde. Glaub ich. Ich war
+         nie da.

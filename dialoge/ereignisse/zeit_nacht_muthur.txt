@@ -1,0 +1,13 @@
+# Wer nachts viel arbeitet, wird ermahnt.
+TITEL: Nachtarbeit
+KANAL: muthur
+AUSLOESER: befehl s, befehl a, befehl n, zufall
+BEDINGUNG: nacht
+BEDINGUNG: befehle >= 8
+EINMAL: tag
+CHANCE: 60
+
+MELDUNG: Es ist {zeit}, {anrede}. Ihre Reaktionszeit liegt 14 Prozent unter
+         dem Tageswert. Ich sage das ohne Wertung.
+MELDUNG: Nachtschicht vermerkt. Laut Vorschrift stehen Ihnen dafür ein Kaffee
+         und ein schlechtes Gewissen zu.

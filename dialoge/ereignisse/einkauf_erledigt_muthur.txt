@@ -1,0 +1,10 @@
+# Einkauf abgehakt oder Liste geleert.
+TITEL: Vorraete aufgefuellt
+KANAL: muthur
+AUSLOESER: einkauf_abgehakt, einkauf_geleert
+CHANCE: 35
+
+MELDUNG: Vorräte aktualisiert. Die Kombüse dankt. Die Kombüse ist eine Maschine,
+         aber sie dankt trotzdem.
+MELDUNG: Abgehakt. Laut Inventar reichen die Vorräte jetzt für 11 Tage.
+         Bei Ripley 9.

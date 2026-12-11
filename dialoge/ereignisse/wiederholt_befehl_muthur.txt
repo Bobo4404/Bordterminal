@@ -1,0 +1,11 @@
+# Genau dieselbe Eingabe zweimal hintereinander.
+TITEL: Doppelte Eingabe
+KANAL: muthur
+AUSLOESER: befehl_wiederholt
+CHANCE: 55
+
+MELDUNG: Dieselbe Eingabe wie eben. Das Ergebnis hat sich nicht verändert. Ich
+         habe trotzdem gern noch einmal nachgesehen.
+MELDUNG: Wiederholung erkannt. Falls Sie prüfen wollten, ob ich mich irre:
+         Ich irre mich nicht. Selten.
+MELDUNG: Zweimal dasselbe. Ich nehme an, das war Absicht.

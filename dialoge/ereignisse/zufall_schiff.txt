@@ -1,0 +1,16 @@
+# Kleine Ereignisse an Bord, ohne Folgen.
+TITEL: Bordbetrieb
+KANAL: muthur
+AUSLOESER: zufall
+GEWICHT: 3
+
+MELDUNG: Mikrometeoritentreffer an der Außenhaut, Sektor 4. Kein Schaden. Es
+         klang nur dramatisch.
+MELDUNG: Kurzer Spannungsabfall auf Deck C. Behoben. Falls das Licht kurz
+         geflackert hat: Das war beabsichtigt. Jetzt.
+MELDUNG: Die Schwerkraft wurde für 0,3 Sekunden um 2 Prozent reduziert. Niemand
+         hat es bemerkt. Außer mir. Und Newt.
+MELDUNG: Kursanpassung um 0,04 Grad. Ankunft verschiebt sich um 11 Minuten. Ich
+         bitte, die Verzögerung zu entschuldigen.
+MELDUNG: Die Luftfeuchtigkeit in der Messe liegt bei 61 Prozent. Jemand hat
+         dort geduscht. Die Messe hat keine Dusche.

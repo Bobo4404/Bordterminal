@@ -1,0 +1,14 @@
+# Beim dritten Mal fragt sie zurueck.
+TITEL: Ripley fragt, was los ist
+AN: ripley
+AUSLOESER: wiederholt
+BEDINGUNG: zaehler nachfragen_ripley >= 2
+
+FRAGE: Okay, raus damit. Niemand fragt dreimal dasselbe ohne Grund. Ist
+       irgendwas?
+JA: Dachte ich mir. Komm nachher auf die Brücke, dann reden wir. Ohne
+    Terminal.
+NEIN: Wenn du meinst. Mein Angebot steht.
+
+ZAEHLE: nachfragen_ripley -2
+ZAEHLE_JA: vertrauen_ripley +1

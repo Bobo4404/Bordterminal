@@ -1,0 +1,15 @@
+# Newt hat die Drohne gefunden. Wird von drohne_01 oder drohne_wy ausgeloest.
+TITEL: Newt findet die Drohne
+AN: newt
+
+FRAGE: Dave! Die kleine Drohne ist bei mir im Zimmer aufgetaucht. Sie hat was
+       im Greifarm. Eine verbogene Schraube. Soll ich die Ripley bringen?
+JA: Mach ich! Die Drohne kommt hinterher. Ich glaub, sie mag mich.
+NEIN: Okay. Dann behalt ich sie. Die Schraube, mein ich. Und vielleicht die
+      Drohne.
+
+SETZE: drohne_fertig
+LOESCHE: drohne_gerufen
+SETZE_NEIN: newt_hat_schraube
+ZAEHLE_JA: vertrauen_newt +1
+WEITER_JA: drohne_03

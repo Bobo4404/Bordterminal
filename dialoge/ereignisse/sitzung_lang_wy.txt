@@ -1,0 +1,11 @@
+# Nach drei Stunden meldet sich der Konzern.
+TITEL: Der Konzern lobt
+KANAL: wy
+AUSLOESER: sitzung_lang
+BEDINGUNG: minuten >= 170
+EINMAL: sitzung
+
+MELDUNG: Ihre Einsatzbereitschaft wurde zur Kenntnis genommen. Eine
+         Anerkennungsurkunde wird in 6 bis 8 Wochen digital zugestellt.
+MELDUNG: Drei Stunden ohne Unterbrechung. Weyland-Yutani schätzt Mitarbeiter,
+         die ihre Pausen dem Unternehmen spenden.

@@ -1,0 +1,10 @@
+# Eine Notiz wurde angepinnt.
+TITEL: Newt und die Pinnwand
+AN: newt
+AUSLOESER: notiz_angepinnt
+CHANCE: 35
+
+MELDUNG: Die hängt jetzt ganz oben! Ist die wichtig? Dann merk ich sie mir
+         auch.
+MELDUNG: Ich hab auch eine Pinnwand. Da hängt ein Bild von einem Pferd. Hab
+         noch nie eins gesehen.

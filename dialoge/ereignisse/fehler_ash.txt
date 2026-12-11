@@ -1,0 +1,8 @@
+# Ein Befehl ging schief. Ash schaut zu.
+TITEL: Ash sieht den Fehler
+AN: ash
+AUSLOESER: fehler
+CHANCE: 30
+
+MELDUNG: Ein kleiner Fehler. Menschlich. Ich finde das immer wieder faszinierend.
+MELDUNG: Darf ich helfen? Nein? Natürlich. Ich sehe nur zu.

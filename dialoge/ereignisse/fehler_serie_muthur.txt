@@ -1,0 +1,12 @@
+# Mehrere Fehler hintereinander.
+TITEL: Fehlerserie
+KANAL: muthur
+AUSLOESER: falsche_eingabe, fehler
+BEDINGUNG: fehler >= 3
+EINMAL: sitzung
+
+MELDUNG: Drei Fehler in Folge, {anrede}. Mit h zeige ich alle Befehle. Ich
+         verurteile niemanden. Ich protokolliere nur.
+MELDUNG: Die Fehlerquote dieser Sitzung steigt. Möglicherweise liegt es an der
+         Tastatur. Ich habe die Tastatur geprüft. Es liegt nicht an der
+         Tastatur.

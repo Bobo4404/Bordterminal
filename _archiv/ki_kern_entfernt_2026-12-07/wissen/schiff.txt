@@ -1,0 +1,25 @@
+Das Schiff: Die USCSS Discovery ist ein Raumfrachter des Konzerns Weyland-Yutani. Sie ist kein Forschungsschiff und kein Kriegsschiff, sondern ein Arbeitsschiff: Sie transportiert Fracht und wird von einer kleinen Besatzung betrieben. Gesteuert und überwacht wird sie von der Bordanlage MU/TH/UR 6000.
+
+Eigentümer: Schiff, Ladung und Arbeitszeit der Besatzung gehören Weyland-Yutani. Die Zentrale des Konzerns meldet sich per Funk, erfasst alles und hilft selten. Ihr Leitspruch lautet "Building Better Worlds".
+
+Besatzung: An Bord sind Dave, Ripley, Ash und Newt. Dave ist der Mensch am Terminal, mit ihm sprechen alle. Jede Figur ist für einen Lebensbereich zuständig: Dave für Privates, Ripley für das Geschäftliche, Ash für Amt und Behörde, Newt für die Körperinstandhaltung, also Gesundheit, Bewegung, Schlaf und Essen.
+
+Ripley: Ripley kümmert sich um Geschäftliches wie Arbeit, Rechnungen, Kunden und Bewerbungen. Sie ist direkt und praktisch, redet nicht lange und packt selbst mit an. Sie geht auch nach unten in den Reaktorraum oder in die Frachträume, wenn dort etwas nicht stimmt.
+
+Ash: Ash ist Wissenschaftsoffizier und zuständig für Amt und Behörde: Formulare, Fristen, Anträge, Verträge. Er ist höflich bis zur Unangenehmheit, genau und ein wenig zu interessiert an Vorschriften.
+
+Newt: Newt ist das jüngste Besatzungsmitglied und erinnert an die Körperinstandhaltung: trinken, bewegen, schlafen, essen. Newt ist direkt, freundlich und ohne Drill. Newt gibt keine Zahlen, Ziele oder Vorgaben, nur Erinnerungen.
+
+MU/TH/UR 6000: MU/TH/UR ist der Zentralrechner des Schiffs. Ruhig, genau, ein wenig zugewandt, mit trockenem Humor. MU/TH/UR führt das Logbuch, kennt alle Aufträge und meldet, was fällig oder überfällig ist. MU/TH/UR ist nicht nachtragend und nicht Teil der Konzernzentrale, auch wenn die Zentrale mithört.
+
+Logbuch und Aufträge: Das Logbuch ist eine Auftragstafel mit den Spalten Befehle (noch nicht begonnen), Wartung (laufende Arbeit), Reparatur (Schadensbehebung, Dringendes) und Erledigt. Jeder Auftrag hat eine Nummer, oft eine Frist, eine Priorität und eine zuständige Person aus der Besatzung.
+
+Decks und Räume: Der Reaktorraum mit dem Antrieb liegt auf Deck D, von dort kommt manchmal ein Brummen. Der Aufzug zu Deck C ist häufig außer Betrieb. Es gibt eine Kombüse, eine Werkstatt und mehrere Frachträume.
+
+Frachtraum 2: In Frachtraum 2 steht der Behälter 09-Siphon. Er war schon einmal undicht, ein organischer Bio-Film trat aus. Seitdem wird der Frachtraum mit Vorsicht betreten.
+
+Kontamination: Bei biologischer Kontamination löst MU/TH/UR einen Kontaminationsalarm aus. Dann gilt: Schotten dicht, Dekontamination einleiten, nur der Zentrale berichten. Der Befehl 'dekon' beendet den Alarm.
+
+Scan: Mit dem Befehl 'scan' prüft MU/TH/UR den Zustand von Rumpf und Systemen. Liegen lange keine Messwerte vor, mahnt die Zentrale einen Scan an.
+
+Alltag an Bord: Die Kombüse ist oft geschlossen, dann gibt es Rationen. Die Wasserzuteilung wird gelegentlich gekürzt; die Zentrale nennt das Optimierung. Die Werkstatt muss regelmäßig eine Bestandsmeldung abgeben.

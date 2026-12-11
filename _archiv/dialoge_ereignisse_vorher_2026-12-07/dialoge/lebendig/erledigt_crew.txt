@@ -1,0 +1,9 @@
+# Manchmal sagt Ripley etwas, wenn ein Eintrag erledigt ist.
+TITEL: Ripley zu erledigten Eintraegen
+AN: ripley
+AUSLOESER: eintrag_erledigt
+CHANCE: 25
+
+MELDUNG: Einer weniger. Weiter so.
+MELDUNG: Gut. Bleiben {offen_text}.
+MELDUNG: Sauber. Das hätte ich dir heute Morgen nicht zugetraut.

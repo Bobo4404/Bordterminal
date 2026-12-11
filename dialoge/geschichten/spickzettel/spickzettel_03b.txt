@@ -1,0 +1,16 @@
+# Die vollstaendige Liste. Newt findet etwas. Ausgeloest von 02 (nein).
+TITEL: Newt findet einen komischen Befehl
+AN: newt
+
+FRAGE: Ich bin fast fertig. Aber auf der Liste steht ein komischer Befehl.
+       sonderorder 937. Daneben steht: nur Wissenschaftsoffizier. Soll ich
+       den mal ausprobieren?
+JA: Hab ich! Da kam nur ZUGRIFF VERWEIGERT. Und jetzt steht Ash hinter mir
+    und guckt so komisch.
+NEIN: Okay. Ich streich ihn durch. Aber ich merk ihn mir. 937. Ist leicht.
+
+LOESCHE: spickzettel_laeuft
+SETZE: spickzettel_fertig
+SETZE_JA: newt_hat_937
+SETZE_NEIN: newt_kennt_937
+WEITER_JA: spickzettel_04

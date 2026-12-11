@@ -1,0 +1,23 @@
+# ===========================================================================
+# GESCHICHTE: Die Wartungsdrohne D-4
+# Startet von selbst (zwischendurch oder nach map). Drei bis vier Szenen.
+#   ja   -> Rueckruf, nach 5 Eingaben findet Newt die Drohne (drohne_02)
+#   nein -> die Zentrale meldet sich spaeter wegen der Kosten (drohne_wy)
+# ===========================================================================
+TITEL: Wartungsdrohne ohne Rueckmeldung
+KANAL: muthur
+AUSLOESER: zufall, befehl map
+BEDINGUNG: nicht merker drohne_gerufen
+BEDINGUNG: nicht merker drohne_ignoriert
+BEDINGUNG: nicht merker drohne_fertig
+EINMAL: tag
+CHANCE: 40
+
+FRAGE: Wartungsdrohne D-4 ist seit sechs Stunden in Schacht B unterwegs und
+       antwortet nicht. Soll ich sie zurückrufen, {anrede}?
+JA: Rückrufsignal gesendet. Sie hat es empfangen. Sie kommt. Langsam.
+NEIN: Verstanden. D-4 setzt ihre Arbeit fort. Welche Arbeit auch immer.
+
+SETZE_JA: drohne_gerufen
+SPAETER_JA: drohne_02 nach 5
+SETZE_NEIN: drohne_ignoriert

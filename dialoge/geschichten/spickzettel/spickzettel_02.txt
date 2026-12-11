@@ -1,0 +1,16 @@
+# MU/TH/UR soll Newt das Befehlsverzeichnis geben. Ausgeloest von 01.
+TITEL: Newt beantragt das Befehlsverzeichnis
+KANAL: muthur
+
+FRAGE: Besatzungsmitglied Newt beantragt das vollständige Befehlsverzeichnis.
+       Es enthält drei Einträge der Freigabestufe Konzern. Soll ich diese
+       entfernen, bevor ich die Liste aushändige, {anrede}?
+JA: Liste bereinigt. Newt erhält die öffentlichen Befehle. Mit Sternen, wie
+    sie betont hat.
+NEIN: Vollständige Liste übermittelt. Ich habe den Vorgang protokolliert. Das
+      tue ich immer. Meistens liest es niemand.
+
+SETZE_JA: liste_bereinigt
+SETZE_NEIN: liste_vollstaendig
+SPAETER_JA: spickzettel_03a nach 4
+SPAETER_NEIN: spickzettel_03b nach 4

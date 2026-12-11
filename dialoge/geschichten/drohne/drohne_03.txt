@@ -1,0 +1,10 @@
+# Ripley erkennt die Schraube. Verbindet sich mit dem Summen in Schacht C.
+TITEL: Ripley und die Schraube
+AN: ripley
+
+MELDUNG: Newt hat mir die Schraube gebracht. Die ist aus einer Halterung in
+         Schacht C. Genau da, wo es nachts summt. Jemand hat dort etwas
+         abgeschraubt. Oder angeschraubt.
+
+SETZE: schraube_aus_schacht_c
+ZAEHLE: vertrauen_ripley +1

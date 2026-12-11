@@ -1,0 +1,13 @@
+# Kleine Meldungen aus dem Bordalltag, ohne Folgen.
+TITEL: Bordalltag
+KANAL: muthur
+BEDINGUNG: immer
+GEWICHT: 2
+
+MELDUNG: Die Kaffeemaschine auf Deck B meldet Füllstand null. Ripley wurde
+         nicht informiert. Ich empfehle, es dabei zu belassen.
+MELDUNG: Newt hat zum dritten Mal heute den Lüftungsschacht bei der Kombüse
+         geöffnet. Ich erwähne es nur.
+MELDUNG: Ash hat um {zeit} das Labor verriegelt. Ein Grund wurde nicht
+         angegeben. Ich habe auch nicht gefragt.
+MELDUNG: Jemand hat auf der Brücke das Licht angelassen. Ich war es nicht.
